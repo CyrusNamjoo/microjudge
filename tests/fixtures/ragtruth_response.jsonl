@@ -1,0 +1,4 @@
+{"id": "r1", "source_id": "s1", "model": "m", "split": "test", "response": "Employees receive 20 days of annual leave.", "labels": []}
+{"id": "r2", "source_id": "s1", "model": "m", "split": "test", "response": "Employees receive 25 days of annual leave.", "labels": [{"start": 19, "end": 26, "text": "25 days", "label_type": "Evident Conflict"}]}
+{"id": "r3", "source_id": "s2", "model": "m", "split": "test", "response": "The policy was introduced in 2019 by the CEO.", "labels": [{"start": 29, "end": 44, "text": "by the CEO", "label_type": "Evident Baseless Info"}]}
+{"id": "r4", "source_id": "s2", "model": "m", "split": "train", "response": "x", "labels": []}

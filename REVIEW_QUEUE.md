@@ -1,0 +1,25 @@
+# Review queue
+
+Items needing independent technical review (ChatGPT as reviewer, or any
+other reviewer). Status stays **pending** until an actual review is recorded
+here; nothing is assumed approved.
+
+| ID | Item | Question for reviewer | Files | Status |
+|---|---|---|---|---|
+| RQ-001 | RAGTruth → ternary label mapping | Is "any Conflict span ⇒ contradicted, only Baseless ⇒ unsupported" defensible? Are "Subtle" types reliable enough to include? | `data/loaders.py`, ADR-003 | pending |
+| RQ-002 | LettuceDetect response-level score = 1 − max span confidence | Better aggregation (e.g. length-normalised, noisy-OR)? Does this disadvantage LettuceDetect unfairly? | `verifiers/lettucedetect.py` | pending |
+| RQ-003 | Spike gates G1–G4 and decision rule | Are the gates falsifiable and sufficient? Any missing failure mode? | `docs/spike_plan.md` | pending |
+| RQ-004 | Domain set size (≥150, 50/50 by document) | Is this enough for the exploratory claims we make? Better split strategy? | `docs/spike_plan.md` | pending |
+| RQ-005 | Metric choice | Balanced accuracy as headline vs F1 on unsupported detection vs AURC — what should lead the README? | `eval/metrics.py`, ADR-007 | pending |
+| RQ-006 | Bootstrap implementation | Correctness of CI and paired-difference code; resamples with one class are skipped — acceptable? | `eval/metrics.py`, `tests/test_metrics.py` | pending |
+
+## Recorded reviews
+_None yet._
+
+Format for a recorded review:
+```
+### RQ-00N — reviewed <date> by <reviewer>
+Verdict: agree / disagree / partially
+Points:
+Action taken:
+```

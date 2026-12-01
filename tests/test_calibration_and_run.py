@@ -1,0 +1,61 @@
+import json
+
+import numpy as np
+import pytest
+
+from microjudge.calibration import TemperatureScaler, _nll
+from microjudge.eval.compare import compare
+from microjudge.eval.run import evaluate
+from microjudge.schema import Example, Label
+from microjudge.verifiers import available, get_verifier
+from microjudge.verifiers.base import Verifier
+from microjudge.verifiers.lettucedetect import spans_to_support_prob
+
+
+def test_temperature_scaling_fixes_overconfidence():
+    rng = np.random.default_rng(0)
+    true_p = rng.uniform(0.1, 0.9, 5000)
+    y = (rng.random(5000) < true_p).astype(int)  # labels drawn from calibrated probabilities
+    z = np.log(true_p / (1 - true_p)) * 4  # overconfident by factor 4
+    p_over = 1 / (1 + np.exp(-z))
+    ts = TemperatureScaler().fit(y, p_over)
+    assert 3.0 < ts.temperature < 5.0
+    assert _nll(y, ts.transform(p_over)) < _nll(y, p_over)
+    # monotone: ranking unchanged
+    assert np.array_equal(np.argsort(p_over, kind="stable"), np.argsort(ts.transform(p_over), kind="stable"))
+
+
+def test_lettuce_span_aggregation():
+    assert spans_to_support_prob([]) == 1.0
+    assert spans_to_support_prob([{"confidence": 0.2}, {"confidence": 0.9}]) == pytest.approx(0.1)
+
+
+class _Oracle(Verifier):
+    name = "oracle"
+
+    def predict_proba(self, examples):
+        return np.array([0.95 if e.label is Label.SUPPORTED else 0.05 for e in examples])
+
+
+def _examples(n=40):
+    labels = [Label.SUPPORTED, Label.CONTRADICTED, Label.UNSUPPORTED, Label.NOT_SUPPORTED]
+    return [Example(id=f"e{i}", document=f"doc {i}", claim=f"claim {i}", label=labels[i % 4],
+                    source="a" if i % 2 else "b") for i in range(n)]
+
+
+def test_evaluate_and_compare_end_to_end(tmp_path):
+    ex = _examples()
+    r1 = evaluate(_Oracle(), ex, tmp_path, "oracle", {"test": True})
+    r2 = evaluate(get_verifier("constant-supported"), ex, tmp_path, "const", {"test": True})
+    assert r1["metrics"]["balanced_accuracy"]["point"] == 1.0
+    assert r2["metrics"]["balanced_accuracy"]["point"] == 0.5
+    run = json.loads((tmp_path / "oracle" / "run.json").read_text())
+    assert run["n_examples"] == 40 and "seconds_per_example" in run
+    table = compare([tmp_path / "const", tmp_path / "oracle"], ref=tmp_path / "const")
+    assert "| oracle | 40 |" in table and "+0.500" in table
+
+
+def test_registry_lists_baselines():
+    names = available()
+    for n in ["minicheck-flan-t5-large", "hhem-2.1-open", "lettucedetect-base", "constant-supported"]:
+        assert n in names

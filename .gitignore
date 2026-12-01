@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Run outputs: commit only curated summaries (see EXPERIMENT_LOG.md)
+results/*
+!results/.gitkeep
+
+# Data: never commit downloaded benchmarks or private documents
+data/raw/
+data/private/
+data/domain/*.jsonl
+!data/domain/schema_example.jsonl
+
+# Secrets
+.env
+*.key

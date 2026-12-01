@@ -1,0 +1,65 @@
+# Architecture decision records
+
+Format: context → decision → alternatives → consequences. Status: Accepted /
+Proposed (needs owner approval) / Superseded.
+
+## ADR-001 Frame the task as grounded verification, not general LLM judging — Accepted (2026-12-01)
+**Context.** Earlier proposals compared MicroJudge with JudgeLM, Prometheus and
+JudgeBench. Those score answer quality in general. MicroJudge checks whether a
+response is backed by a given document.
+**Decision.** Treat this as grounded factuality / RAG hallucination detection. Compare
+against MiniCheck, FactCG, HHEM, LettuceDetect, Granite Guardian; use LLM-AggreFact
+and RAGTruth as public benchmarks.
+**Consequences.** Clearer baselines and benchmarks; novelty cannot rest on "a small
+verifier model" because several exist.
+
+## ADR-002 Baselines first, our model second — Accepted
+**Decision.** No training until existing verifiers are reproduced (gate G1) and run on
+our domain set. Initial set: MiniCheck (Flan-T5-L, DeBERTa-v3-L, RoBERTa-L), HHEM-2.1-Open,
+LettuceDetect-base, a constant baseline. FactCG to be added once its inference API is confirmed.
+**Alternatives.** Start fine-tuning DeBERTa immediately (original plan) — rejected: we
+would not know whether we beat anything.
+
+## ADR-003 Ternary label schema with binary compatibility — Accepted
+**Decision.** Labels `supported | unsupported | contradicted`, plus `not_supported` for
+binary datasets where the subtype is unknown. Binary metrics use all data; ternary metrics
+only fine-grained labels. RAGTruth response-level labels are derived from span types:
+any Conflict span → contradicted; only Baseless spans → unsupported; none → supported.
+**Consequences.** The RAGTruth mapping is our construction; it is in REVIEW_QUEUE (RQ-001)
+and is hand-checked on 30 examples in the spike.
+
+## ADR-004 No infrastructure in the spike — Accepted
+**Decision.** No MLflow, Langfuse, ONNX, Docker or API during weeks 1–2. Runs write
+`predictions.jsonl`, `metrics.json`, `run.json` (config, verifier info, git SHA, timing).
+CI runs unit tests only.
+**Revisit** at Phase 3, and only adopt a tool if it solves a problem we actually have.
+
+## ADR-005 Escalation is local or human by default — Accepted
+**Context.** "Local-first/private" conflicts with "escalate to a hosted LLM".
+**Decision.** Default escalation targets: human review queue, or a larger model running
+locally. A hosted LLM judge is optional, only for non-sensitive data, and requires owner
+approval (cost + data disclosure).
+
+## ADR-006 Compute: owner's free GPU runtime; CPU latency on owner's laptop — Accepted
+**Context.** Claude's sandbox cannot reach Hugging Face.
+**Decision.** Model runs happen on Kaggle (T4/P100) or Colab; CPU latency is measured on
+the owner's laptop. Code must therefore be runnable from a clean `pip install -e ".[baselines]"`.
+
+## ADR-007 Evaluation protocol — Accepted
+- Thresholds and calibration are fitted on dev splits only and applied unchanged to test.
+- Domain set split by document (no document in both dev and test).
+- Headline binary metric: balanced accuracy (comparable to the LLM-AggreFact leaderboard);
+  also P/R/F1 for unsupported-claim detection, Brier, ECE, AURC.
+- Every reported number has a 95% bootstrap CI; system comparisons use paired bootstrap
+  on identical examples.
+- Small sets (<200) are labelled exploratory.
+
+## ADR-008 Pin remote code — Accepted
+HHEM requires `trust_remote_code=True`. Pin the model revision (env `HHEM_REVISION`) to
+the commit hash recorded on first run, and record it in `run.json`.
+
+## ADR-009 Differentiation hypothesis — Proposed (tested by the spike)
+Because small binary verifiers already exist, MicroJudge's possible contributions are:
+(a) unsupported vs contradicted separation, (b) calibrated abstention + escalation,
+(c) robustness on enterprise-policy text, (d) a production-quality local service.
+The spike gates G2/G3 decide which of (a)–(c) survive. (d) alone is the PIVOT outcome.
