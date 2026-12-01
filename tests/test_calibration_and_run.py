@@ -59,3 +59,14 @@ def test_registry_lists_baselines():
     names = available()
     for n in ["minicheck-flan-t5-large", "hhem-2.1-open", "lettucedetect-base", "constant-supported"]:
         assert n in names
+
+
+def test_sample_per_source_covers_every_source():
+    from microjudge.eval.run import sample_per_source
+
+    ex = _examples(40)  # sources "a" and "b", 20 each
+    s = sample_per_source(ex, 5, seed=1)
+    assert len(s) == 10
+    assert {e.source for e in s} == {"a", "b"}
+    assert sample_per_source(ex, 5, seed=1) == s  # deterministic
+    assert len(sample_per_source(ex, 100)) == 40  # caps at group size

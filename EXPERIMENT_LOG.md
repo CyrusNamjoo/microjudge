@@ -30,6 +30,16 @@ Install and unit tests passed on Kaggle (Python 3.13). `load_dataset("lytang/LLM
 `DatasetNotFoundError: ... is a gated dataset on the Hub`. Cause: dataset is gated; no HF token set.
 Fix: accept terms + `HF_TOKEN` secret (notebook updated); loader now raises an explanatory error.
 No model results yet.
+**Attempt 2 (2026-12-02, same smoke config) — pipeline OK.**
+Output: `minicheck-flan-t5-large on llm-aggrefact/dev (n=200): BAcc 0.760 [0.558, 0.974]`
+(run `20261201T235102Z_minicheck-flan-t5-large_llm-aggrefact-dev`).
+Interpretation: end-to-end path works (dataset access, MiniCheck API, metrics, outputs).
+The number is **not** evidence about model quality: the CI is ~0.42 wide, most likely because
+the first 200 dev rows come from one component dataset with very few negative examples
+Confirmed from metrics.json: positive_rate 0.965, only 7 negative examples, all 200 rows from
+`llm-aggrefact/AggreFact-CNN`.
+Lesson: `--limit` takes the first N rows; smoke tests are fine, but any subsample used for
+numbers must be stratified by source. Added `--sample-per-source N` (seeded) to `eval/run.py`.
 
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned

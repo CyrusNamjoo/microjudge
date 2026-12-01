@@ -3,7 +3,7 @@
 _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 
 ## Current phase
-**Phase 0 — Feasibility spike, week 0 (setup complete, no model runs yet).**
+**Phase 0 — Feasibility spike, week 1 (harness validated end-to-end on Kaggle; full baseline runs next).**
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -24,7 +24,8 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 2. **No Hugging Face / GPU access in Claude's sandbox.** All model runs happen on the
    owner's Kaggle/Colab runtime. Consequence: dataset field names and model APIs in
    `loaders.py` and `verifiers/` are written from documentation and are **unverified**
-   until the first Kaggle run.
+   until the first Kaggle run. LLM-AggreFact loader and MiniCheck wrapper are now confirmed
+   working (2026-12-02); RAGTruth loader, HHEM and LettuceDetect wrappers still unverified.
 3. **Gated Hugging Face resources.** Both LLM-AggreFact (dataset) and HHEM (model) are
    gated. Owner must accept their terms and provide an `HF_TOKEN` Kaggle secret
    (first smoke run on 2026-12-02 failed on exactly this; see EXP-001).
@@ -33,7 +34,7 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | # | Action | Owner |
 |---|---|---|
 | 1 | ~~Push initial snapshot to GitHub~~ (done 2026-12-02) | Owner |
-| 2 | Accept HF terms for LLM-AggreFact + HHEM, add `HF_TOKEN` secret, rerun Kaggle smoke run (200 examples, MiniCheck-FT5) per notebooks/kaggle_baselines.md; send traceback or results | Owner |
+| 2 | ~~Kaggle smoke run~~ (passed 2026-12-02; pipeline works end-to-end, see EXP-001) | Owner |
 | 3 | Fix any loader/API mismatches from the smoke run | Claude |
 | 4 | Full baseline runs on LLM-AggreFact dev+test → gate G1 | Owner runs, Claude analyses |
 | 5 | Start collecting public policy documents (spike task 4) | Owner |

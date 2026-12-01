@@ -55,6 +55,23 @@ def load_eval_set(dataset: str, split: str, path: str | None, limit: int | None,
     raise SystemExit(f"Unknown dataset {dataset!r}")
 
 
+def sample_per_source(examples: Sequence[Example], n: int, seed: int = 0) -> list[Example]:
+    """Take up to n examples from each source dataset (seeded), so small runs cover every
+    source instead of the first rows of one. Order: by source, then original order."""
+    import random
+
+    by_src: dict[str, list[Example]] = {}
+    for e in examples:
+        by_src.setdefault(e.source, []).append(e)
+    rng = random.Random(seed)
+    out: list[Example] = []
+    for src in sorted(by_src):
+        group = by_src[src]
+        idx = sorted(rng.sample(range(len(group)), min(n, len(group))))
+        out.extend(group[i] for i in idx)
+    return out
+
+
 def _git_sha() -> str | None:
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
@@ -111,15 +128,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", default="test")
     ap.add_argument("--path", help="jsonl examples, or RAGTruth response.jsonl")
     ap.add_argument("--source-info", help="RAGTruth source_info.jsonl")
-    ap.add_argument("--limit", type=int)
+    ap.add_argument("--limit", type=int, help="first N rows only (smoke tests; biased for metrics)")
+    ap.add_argument("--sample-per-source", type=int, help="seeded sample of up to N rows per source dataset")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threshold", type=float, default=0.5, help="fit on dev, never on test")
     ap.add_argument("--out", default="results")
     args = ap.parse_args(argv)
 
+    if args.limit and args.sample_per_source:
+        raise SystemExit("Use either --limit or --sample-per-source, not both")
     examples = load_eval_set(args.dataset, args.split, args.path, args.limit, args.source_info)
+    suffix = ""
+    if args.sample_per_source:
+        examples = sample_per_source(examples, args.sample_per_source, args.seed)
+        suffix = f"-sps{args.sample_per_source}"
     verifier = get_verifier(args.verifier)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_name = f"{stamp}_{args.verifier}_{args.dataset}-{args.split}"
+    run_name = f"{stamp}_{args.verifier}_{args.dataset}-{args.split}{suffix}"
     res = evaluate(verifier, examples, Path(args.out), run_name, vars(args), args.threshold)
     b = res["metrics"]["balanced_accuracy"]
     print(f"{args.verifier} on {args.dataset}/{args.split} (n={b['n']}): "
