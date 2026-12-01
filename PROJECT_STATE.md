@@ -1,6 +1,6 @@
 # Project state
 
-_Last updated: 2026-12-01 by Claude (Lead Engineer)._
+_Last updated: 2026-12-02 by Claude (Lead Engineer)._
 
 ## Current phase
 **Phase 0 — Feasibility spike, week 0 (setup complete, no model runs yet).**
@@ -19,22 +19,21 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 - Labelling guide for the enterprise-policy domain set.
 
 ## Blockers
-1. **GitHub write access for Claude.** The initial push to
-   `CyrusNamjoo/microjudge` was refused by the session's permission system, and the
-   repo is not publicly readable. Until access is granted, the owner pushes the
-   delivered snapshot manually.
+1. **GitHub write access for Claude.** Claude cannot push to the (private) repo.
+   Workflow: Claude writes files into the owner's local clone; the owner commits and pushes.
 2. **No Hugging Face / GPU access in Claude's sandbox.** All model runs happen on the
    owner's Kaggle/Colab runtime. Consequence: dataset field names and model APIs in
    `loaders.py` and `verifiers/` are written from documentation and are **unverified**
    until the first Kaggle run.
-3. **HHEM is gated** on Hugging Face (asks for company and country). Owner must accept
-   the terms with their own HF account.
+3. **Gated Hugging Face resources.** Both LLM-AggreFact (dataset) and HHEM (model) are
+   gated. Owner must accept their terms and provide an `HF_TOKEN` Kaggle secret
+   (first smoke run on 2026-12-02 failed on exactly this; see EXP-001).
 
 ## Next actions
 | # | Action | Owner |
 |---|---|---|
-| 1 | Push this snapshot to GitHub (or grant Claude access) | Owner |
-| 2 | Kaggle smoke run (200 examples, MiniCheck-FT5) per notebooks/kaggle_baselines.md; send traceback or results | Owner |
+| 1 | ~~Push initial snapshot to GitHub~~ (done 2026-12-02) | Owner |
+| 2 | Accept HF terms for LLM-AggreFact + HHEM, add `HF_TOKEN` secret, rerun Kaggle smoke run (200 examples, MiniCheck-FT5) per notebooks/kaggle_baselines.md; send traceback or results | Owner |
 | 3 | Fix any loader/API mismatches from the smoke run | Claude |
 | 4 | Full baseline runs on LLM-AggreFact dev+test → gate G1 | Owner runs, Claude analyses |
 | 5 | Start collecting public policy documents (spike task 4) | Owner |

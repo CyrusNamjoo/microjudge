@@ -43,7 +43,16 @@ def aggrefact_row_to_example(row: dict[str, Any], idx: int, split: str) -> Examp
 def load_llm_aggrefact(split: str = "test", limit: int | None = None) -> list[Example]:
     from datasets import load_dataset  # heavy optional dependency
 
-    ds = load_dataset(LLM_AGGREFACT_HF_ID, split=split)
+    try:
+        ds = load_dataset(LLM_AGGREFACT_HF_ID, split=split)
+    except Exception as e:  # datasets raises DatasetNotFoundError for gated repos
+        if "gated" in str(e).lower() or "authenticated" in str(e).lower():
+            raise RuntimeError(
+                f"{LLM_AGGREFACT_HF_ID} is gated on Hugging Face. Accept its terms at "
+                f"https://huggingface.co/datasets/{LLM_AGGREFACT_HF_ID} with your HF account, "
+                "then set HF_TOKEN (a read token) in the environment. See notebooks/kaggle_baselines.md."
+            ) from e
+        raise
     out = []
     for i, row in enumerate(ds):
         if limit is not None and i >= limit:

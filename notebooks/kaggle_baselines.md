@@ -1,31 +1,38 @@
 # Running baselines on Kaggle
 
 Kaggle notebook settings: **Accelerator: GPU T4 x2** (or P100), **Internet: On**.
-HHEM is gated on Hugging Face: accept its terms on the model page with your HF
-account, then add an `HF_TOKEN` Kaggle secret.
 
-```bash
-# Cell 1 – install
-!git clone https://github.com/CyrusNamjoo/microjudge.git
+## One-time setup (accounts and secrets)
+1. **Gated Hugging Face resources.** Log in to huggingface.co and click "Agree and access" on:
+   - https://huggingface.co/datasets/lytang/LLM-AggreFact (dataset, gated)
+   - https://huggingface.co/vectara/hallucination_evaluation_model (HHEM, gated)
+2. **HF token.** huggingface.co → Settings → Access Tokens → New token → type **Read**.
+3. **GitHub token** (repo is private). GitHub → Settings → Developer settings → Fine-grained token →
+   repository access: only `microjudge`; permission: Contents = Read-only.
+4. **Kaggle secrets** (Add-ons → Secrets): `HF_TOKEN` and `GH_TOKEN`. Attach both to the notebook.
+   Never paste tokens into cells, chat, or files.
+
+## Cells
+```python
+# Cell 1 – secrets, clone, install, unit tests
+import os
+from kaggle_secrets import UserSecretsClient
+s = UserSecretsClient()
+os.environ["HF_TOKEN"] = s.get_secret("HF_TOKEN")
+tok = s.get_secret("GH_TOKEN")
+!git clone https://{tok}@github.com/CyrusNamjoo/microjudge.git
 %cd microjudge
 !pip install -q -e ".[baselines,dev]"
 !pytest -q
 ```
 
-```python
-# Cell 2 – HF login for gated models
-from kaggle_secrets import UserSecretsClient
-import os
-os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
-```
-
 ```bash
-# Cell 3 – smoke test on 200 examples first (catches API/field-name errors fast)
+# Cell 2 – smoke test on 200 examples first (catches API/field-name errors fast)
 !python -m microjudge.eval.run --verifier minicheck-flan-t5-large --dataset llm-aggrefact --split dev --limit 200 --out results
 ```
 
 ```bash
-# Cell 4 – full runs (dev for threshold/calibration, test for reporting)
+# Cell 3 – full runs (dev for threshold/calibration, test for reporting)
 !for v in minicheck-flan-t5-large minicheck-deberta-v3-large hhem-2.1-open lettucedetect-base; do \
     for s in dev test; do \
       python -m microjudge.eval.run --verifier $v --dataset llm-aggrefact --split $s --out results; \
@@ -33,7 +40,7 @@ os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
 ```
 
 ```bash
-# Cell 5 – comparison table for EXPERIMENT_LOG.md
+# Cell 4 – comparison table for EXPERIMENT_LOG.md
 !python -m microjudge.eval.compare results/*_llm-aggrefact-test
 ```
 
@@ -42,3 +49,4 @@ Then download the `results/` folder (Output tab) and share it, or commit the
 
 If a cell fails, copy the full traceback into the chat; field-name and API
 mismatches are expected on the first run (see PROJECT_STATE.md → blockers).
+To pull code fixes into a running notebook: `!git pull` inside `microjudge/`.

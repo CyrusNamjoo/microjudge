@@ -24,7 +24,12 @@ Follow-ups:
 
 ## EXP-001 Reproduce published baselines on LLM-AggreFact — planned
 **Hypothesis (gate G1).** Our MiniCheck-Flan-T5-L macro balanced accuracy on LLM-AggreFact test is consistent with the published leaderboard value (≈75.0, 2026-05 snapshot).
-**Plan.** notebooks/kaggle_baselines.md, cells 3–5.
+**Plan.** notebooks/kaggle_baselines.md, cells 2–4.
+**Attempt 1 (2026-12-02, Kaggle smoke run, 200 dev examples) — failed before inference.**
+Install and unit tests passed on Kaggle (Python 3.13). `load_dataset("lytang/LLM-AggreFact")` raised
+`DatasetNotFoundError: ... is a gated dataset on the Hub`. Cause: dataset is gated; no HF token set.
+Fix: accept terms + `HF_TOKEN` secret (notebook updated); loader now raises an explanatory error.
+No model results yet.
 
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned
