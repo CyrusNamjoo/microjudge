@@ -1,0 +1,4 @@
+id,doc_id,question,claim,label,error_type,difficulty,flag,annotator,generator,notes
+,example-doc,How much annual leave do full-time employees get?,Full-time employees get 20 days of paid annual leave each year.,supported,,easy,,SN,chat-with-excerpt,
+,example-doc,How much annual leave do full-time employees get?,Full-time employees get 25 days of paid annual leave each year.,contradicted,number,easy,,SN,from-memory,
+,example-doc,Can part-time employees carry over leave?,Part-time employees can carry over up to 5 days of leave.,unsupported,scope,hard,,SN,chat-with-excerpt,

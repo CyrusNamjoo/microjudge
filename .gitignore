@@ -15,7 +15,10 @@ data/raw/
 data/private/
 data/domain/*.jsonl
 !data/domain/schema_example.jsonl
+data/domain/docs/
+data/domain/labels.csv
 
 # Secrets
 .env
 *.key
+audit/

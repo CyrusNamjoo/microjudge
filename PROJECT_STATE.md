@@ -5,7 +5,7 @@ _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 ## Current phase
 **Phase 0 — Feasibility spike, week 1.**
 Gates: **G1 met** (EXP-001) · **G3 met, modest effect** (EXP-004: escalating ~22% cuts error 20.5% → 15.6% for MiniCheck-FT5) ·
-**G2 open** (needs RAGTruth subtype separation + domain set) · **G4 open** (CPU latency).
+**G2(b) provisionally met** (EXP-002: no verifier separates contradicted from unsupported; AUROC CIs include 0.5; mapping audit pending) · **G2(a) open** (domain set) · **G4 open** (CPU latency).
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -42,8 +42,9 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 5a | ~~LettuceDetect, MiniCheck-DeBERTa on the standard subset~~ (done; MiniCheck-FT5 strongest, all miscalibrated ECE 0.14–0.17; EXP-001b) | Owner/Claude |
 | 5a' | ~~HHEM~~ (done: lowest macro BAcc 0.717 but best ECE 0.094 and AURC 0.123; EXP-001b) | Owner/Claude |
 | 6 | ~~Dev runs + calibration → G3~~ (met; EXP-004) | Owner/Claude |
-| 7 | RAGTruth test split (300 per task type) for all 4 verifiers → G2(b) subtype separation (EXP-002) | Owner runs, Claude analyses |
-| 8 | Collect 10–15 public policy documents + start labelling (domain set, G2(a)) | Owner |
+| 7 | ~~RAGTruth runs → G2(b)~~ (provisionally met; EXP-002) | Owner/Claude |
+| 7b | Blind audit of 30 RAGTruth labels (`python -m microjudge.data.ragtruth_audit sample ...`, then `score`) | Owner labels, Claude analyses |
+| 8 | Domain set: 13 licence-checked documents listed in `data/domain/SOURCES.md` (Claude, done). Owner: save excerpts to `data/domain/docs/`, generate claims, label in `labels.csv`, build with `python -m microjudge.data.build_domain` | Owner |
 
 ## Pending owner decisions
 - Repository licence (none chosen yet; MIT is the common default for portfolio projects).

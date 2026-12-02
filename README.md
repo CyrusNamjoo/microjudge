@@ -27,6 +27,7 @@ See [docs/competitive_landscape.md](docs/competitive_landscape.md) for what alre
 |---|---|
 | `src/microjudge/schema.py` | `Example` / `Label` data model, JSONL I/O, leak-free splits |
 | `src/microjudge/data/loaders.py` | LLM-AggreFact and RAGTruth loaders |
+| `src/microjudge/data/build_domain.py` | Build/validate the domain set from a labelling CSV |
 | `src/microjudge/verifiers/` | Baseline wrappers (MiniCheck, HHEM, LettuceDetect) + registry |
 | `src/microjudge/eval/metrics.py` | Balanced accuracy, P/R/F1, ECE, risk–coverage, AUROC, bootstrap CIs |
 | `src/microjudge/eval/run.py` | CLI: run a verifier on a dataset, save predictions + metrics |
@@ -34,7 +35,7 @@ See [docs/competitive_landscape.md](docs/competitive_landscape.md) for what alre
 | `src/microjudge/eval/rescore.py` | Recompute metrics from saved predictions (no model) |
 | `src/microjudge/calibration.py` | Temperature scaling |
 | `docs/` | Scope, competitive landscape, spike plan |
-| `data/domain/` | Labelling guide and format example for the enterprise-policy set |
+| `data/domain/` | Sources (licence-checked), labelling guide, CSV template for the policy-document set |
 | `notebooks/kaggle_baselines.md` | How to run baselines on a free GPU |
 
 Project management files (kept current after every milestone):

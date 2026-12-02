@@ -174,7 +174,30 @@ Observations:
 **Status: done.** Next: EXP-004 (dev runs → threshold + temperature on dev → evaluate on test; gate G3)
 with the new `python -m microjudge.eval.calibrate DEV_RUN TEST_RUN`.
 
-## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
+## EXP-002 Baselines on RAGTruth (ternary-derived; gate G2(b)) — 2026-12-02 — done (pending mapping audit)
+**Hypothesis (G2(b)).** Among not-supported responses, binary verifier scores do not separate
+*contradicted* from *unsupported* (AUROC CI includes 0.5).
+**Config.** Official RAGTruth release (github.com/ParticleMedia/RAGTruth), test split, 300 per task type
+(QA, Summary, Data2txt; seed 0; n=900). Ternary labels derived per ADR-003. Threshold 0.5.
+The RAGTruth loader worked on first contact with the real files.
+
+| Verifier | Macro BAcc [95% CI] | Pooled BAcc | Data2txt | QA | Summary | Subtype AUROC (contra vs unsup) [95% CI], n=318 |
+|---|---|---|---|---|---|---|
+| MiniCheck-FT5 | 0.586 [0.552, 0.620] | 0.682 | 0.507 | 0.586 | 0.665 | 0.464 [0.397, 0.527] |
+| MiniCheck-DeBERTa | 0.600 [0.569, 0.632] | 0.624 | 0.528 | 0.631 | 0.642 | 0.526 [0.458, 0.593] |
+| HHEM-2.1 | 0.635 [0.600, 0.669] | 0.671 | 0.574 | 0.691 | 0.640 | 0.565 [0.497, 0.627] |
+| LettuceDetect | 0.763 [0.729, 0.794] | 0.792 | 0.804 | 0.805 | 0.679 | 0.493 [0.428, 0.558] |
+
+**Conclusions.**
+1. **G2(b) criterion met (provisionally):** every verifier's subtype AUROC CI contains 0.5. Binary scores carry
+   no detectable information about *why* a response is not supported. HHEM's lower bound (0.497) is the closest
+   to showing a weak signal.
+2. Expected, since none was built for this; it shows the gap exists, **not** that the distinction is learnable
+   (Phase 1 question).
+3. LettuceDetect leads on binary RAGTruth (0.763) but is trained on RAGTruth train: in-distribution (RQ-007).
+   MiniCheck-FT5 is at chance on Data2txt (structured-data inputs serialised as JSON).
+**Caveats.** Depends on the ADR-003 mapping, which is not yet hand-checked. Blind audit tool added:
+`python -m microjudge.data.ragtruth_audit sample|score` (30 items, 10 per mapped label).
 ## EXP-003 Baselines on domain set v0 — planned
 ## EXP-004 Calibration and selective prediction (gate G3) — 2026-12-02 — done
 **Hypothesis.** After fitting threshold + temperature on dev, abstaining on the least confident

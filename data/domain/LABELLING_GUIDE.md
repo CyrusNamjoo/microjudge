@@ -24,3 +24,12 @@ Balance target: roughly equal counts of the three labels; aim for varied error t
 Privacy: use only publicly published documents. Record each document's URL and
 licence in `data/domain/SOURCES.md`. Labelled `.jsonl` files stay out of git
 until licences are confirmed (see .gitignore).
+
+## Workflow
+1. Save each excerpt as `data/domain/docs/<doc_id>.txt` (doc_ids from SOURCES.md).
+2. Copy `labels_template.csv` to `labels.csv`, delete the example rows, and add one row per claim
+   (Excel is fine; save as "CSV UTF-8").
+3. Build and validate:
+   `python -m microjudge.data.build_domain data/domain/labels.csv data/domain/docs --out data/domain/domain_v0.jsonl`
+   It lists any problems and the label counts per document. Fix problems until it writes the file.
+`docs/`, `labels.csv` and the built `.jsonl` stay out of git for now (.gitignore).
