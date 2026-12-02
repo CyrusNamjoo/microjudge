@@ -81,3 +81,15 @@ def test_rescore_reproduces_metrics(tmp_path):
     assert m["balanced_accuracy"]["point"] == r["metrics"]["balanced_accuracy"]["point"]
     assert m["macro_balanced_accuracy"]["point"] == 1.0
     assert (tmp_path / "o" / "metrics_rescored.json").exists()
+
+
+def test_hhem_chunk_words():
+    from microjudge.verifiers.hhem import chunk_words
+
+    assert chunk_words("a b c", size=10, overlap=2) == ["a b c"]
+    text = " ".join(str(i) for i in range(1000))
+    chunks = chunk_words(text, size=400, overlap=50)
+    assert all(len(c.split()) <= 400 for c in chunks)
+    assert chunks[0].split()[-50:] == chunks[1].split()[:50]  # overlap kept
+    covered = set(w for c in chunks for w in c.split())
+    assert covered == set(text.split())  # nothing dropped

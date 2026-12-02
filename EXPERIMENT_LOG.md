@@ -131,6 +131,14 @@ HHEM: process `Killed` (host RAM OOM) and notebook restarted. Cause: wrapper ran
 with batch size 8 on inputs up to ~10k tokens. Fix: GPU when available, batch size 1
 (`HHEM_DEVICE`, `HHEM_BATCH_SIZE` env overrides). Rerun pending.
 
+**Attempt 3 (2026-12-02) — HHEM on T4 GPU, batch 1: CUDA OOM.** A single long example requested
+5.5 GiB in self-attention (T5 attention memory is quadratic in input length; HHEM has no length cap).
+Earlier runs' results survived the notebook restart.
+Fix: per-example full-input scoring with an OOM fallback that chunks the document (400 words,
+50 overlap) and takes max P(supported) over chunks; the count of chunked examples is written to
+run.json (`n_chunked_fallback`). HHEM revision pinned to `de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8`
+(seen in the traceback). Reported HHEM numbers must state the fallback count (RQ-008).
+
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned
 ## EXP-004 Calibration and risk–coverage — planned

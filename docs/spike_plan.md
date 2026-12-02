@@ -27,7 +27,7 @@ build on an existing one, or be rescoped**. No new infrastructure.
 | 7 | Fit threshold + temperature on dev (LLM-AggreFact dev / domain dev half), evaluate on test | Claude | calibrated results |
 | 8 | Risk–coverage curves; error analysis of 30 failures by category | Claude + Owner | EXPERIMENT_LOG entry |
 | 9 | Measure CPU latency (laptop) for the best two verifiers | Owner | p50/p95 s/example |
-| 10 | Decision memo | Claude drafts, Owner decides | DECISIONS.md ADR-010 |
+| 10 | Decision memo | Claude drafts, Owner decides | DECISIONS.md ADR-011 |
 
 ## Domain set size
 Target ≥150 labelled examples, ≥40 per class, split 50/50 into dev/test by
@@ -65,5 +65,5 @@ G3 decides whether abstention/escalation is a headline feature or a minor one.
 ## Deliverables at day 14
 1. Baseline comparison tables (LLM-AggreFact, RAGTruth, domain) with CIs.
 2. 30-failure error analysis.
-3. Decision memo (ADR-010) with GO / PIVOT / RESCOPE.
+3. Decision memo (ADR-011) with GO / PIVOT / RESCOPE.
 4. One evidence-based LinkedIn post draft (only claims supported by the tables).

@@ -57,6 +57,16 @@ the owner's laptop. Code must therefore be runnable from a clean `pip install -e
 ## ADR-008 Pin remote code — Accepted
 HHEM requires `trust_remote_code=True`. Pin the model revision (env `HHEM_REVISION`) to
 the commit hash recorded on first run, and record it in `run.json`.
+Update 2026-12-02: pinned to `de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8` (default in `hhem.py`).
+
+## ADR-010 Long inputs for unlimited-context verifiers — Accepted (2026-12-02)
+**Context.** HHEM OOMs on long LLM-AggreFact documents even at batch size 1 on a 16 GB GPU.
+**Decision.** Score on the full input first; only on out-of-memory, chunk the document
+(400 words, 50 overlap) and take the max chunk score. Record how many examples fell back.
+**Alternatives.** Always truncate (silently drops evidence); always chunk (changes HHEM's
+intended setting for every example); larger GPU (not available for free).
+**Consequences.** HHEM results are "HHEM with chunked fallback" and are labelled as such.
+Note: the decision memo for the spike moves from ADR-010 to ADR-011.
 
 ## ADR-009 Differentiation hypothesis — Proposed (tested by the spike)
 Because small binary verifiers already exist, MicroJudge's possible contributions are:
