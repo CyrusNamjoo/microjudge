@@ -37,7 +37,8 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 2 | ~~Kaggle smoke run~~ (passed 2026-12-02; pipeline works end-to-end, see EXP-001) | Owner |
 | 3 | ~~Stratified test run (100/source)~~ — macro BAcc 0.769 vs published 0.750; G1 tentatively met (EXP-001) | Owner/Claude |
 | 4 | ~~Macro CI~~ — 0.769 [0.735, 0.802] contains published 0.750 → **G1 met** | Claude |
-| 5a | HHEM, LettuceDetect, MiniCheck-DeBERTa on the standard subset (100/source, seed 0) → EXP-001b | Owner runs, Claude analyses |
+| 5a | ~~LettuceDetect, MiniCheck-DeBERTa on the standard subset~~ (done; MiniCheck-FT5 strongest, all miscalibrated ECE 0.14–0.17; EXP-001b) | Owner/Claude |
+| 5a' | Rerun HHEM with the OOM fix (GPU, batch 1) | Owner runs |
 | 5b | Start collecting public policy documents (spike task 4) | Owner |
 
 ## Pending owner decisions

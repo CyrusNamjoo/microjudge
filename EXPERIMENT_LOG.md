@@ -82,9 +82,54 @@ Decision: skip the full ~29k-example test run for now to save GPU quota; the str
 A full run is deferred to the final benchmark (Phase 4).
 **Status: done.**
 
-## EXP-001b Other baselines on the standard subset — planned
+## EXP-001b Other baselines on the standard subset — partly done (HHEM pending)
 HHEM-2.1-Open, LettuceDetect-base, MiniCheck-DeBERTa-v3-L on `llm-aggrefact/test --sample-per-source 100 --seed 0`;
 compare with `python -m microjudge.eval.compare` (reference: MiniCheck-FT5).
+Attempt 1 (2026-12-02) failed before inference: notebook used `!for v in ...; $v`, and IPython
+substituted the Python variable `v` (left over from an earlier cell) into the shell command.
+Fix: run shell loops in a `%%bash` cell (notebook guide updated). Not a code bug.
+
+**Attempt 2 (2026-12-02) — LettuceDetect and MiniCheck-DeBERTa done; HHEM OOM-killed.**
+Standard subset: LLM-AggreFact test, 100 per source, seed 0, n=1100, threshold 0.5 (no tuning).
+
+| Verifier | Macro BAcc [95% CI] | Pooled BAcc [95% CI] | ECE | AURC | s/example (T4) | Δ pooled BAcc vs MiniCheck-FT5 [95% CI] |
+|---|---|---|---|---|---|---|
+| MiniCheck-Flan-T5-L | 0.769 [0.735, 0.802] | 0.793 [0.768, 0.816] | 0.139 | 0.135 | 0.467 | ref |
+| LettuceDetect-base (ModernBERT) | 0.729 [0.695, 0.762] | 0.782 [0.757, 0.807] | 0.168 | 0.154 | 0.102 | −0.011 [−0.040, +0.016] |
+| MiniCheck-DeBERTa-v3-L | 0.746 [0.709, 0.777] | 0.764 [0.739, 0.789] | 0.168 | 0.164 | 0.330 | −0.028 [−0.054, −0.004] |
+
+Per source (n=100 each, so roughly ±10 points of noise per cell):
+
+| Source | MC-FT5 | Lettuce | MC-DeBERTa |
+|---|---|---|---|
+| AggreFact-CNN | 0.834 | 0.706 | 0.696 |
+| AggreFact-XSum | 0.740 | 0.703 | 0.674 |
+| ClaimVerify | 0.751 | 0.690 | 0.782 |
+| ExpertQA | 0.571 | 0.502 | 0.605 |
+| FactCheck-GPT | 0.870 | 0.876 | 0.769 |
+| Lfqa | 0.879 | 0.804 | 0.867 |
+| RAGTruth | 0.674 | 0.807 | 0.778 |
+| Reveal | 0.926 | 0.835 | 0.919 |
+| TofuEval-MediaS | 0.758 | 0.752 | 0.733 |
+| TofuEval-MeetB | 0.708 | 0.613 | 0.692 |
+| Wice | 0.744 | 0.735 | 0.688 |
+
+Observations (exploratory):
+1. MiniCheck-FT5 is the strongest on this subset. The pooled gap to LettuceDetect is not
+   distinguishable from noise; the gap to MiniCheck-DeBERTa is (CI excludes 0).
+2. LettuceDetect is ~4.6x faster per example than MiniCheck-FT5 on GPU (0.10 vs 0.47 s).
+   Its RAGTruth score (0.807) is highest, but it was trained on RAGTruth's train split, so this
+   is in-distribution, not evidence of general strength. It is at chance on ExpertQA (0.502).
+3. All three are noticeably miscalibrated at the default threshold (ECE 0.14–0.17). This is
+   relevant to gate G3: calibration is a real gap, not a solved detail. Not yet tested whether
+   temperature scaling fixes it.
+4. Caveat: some inputs exceed LettuceDetect's 8,192-token limit (warning seen at 9,966 tokens);
+   how the library truncates is not yet checked.
+5. Δ column compares pooled BAcc; a paired macro comparison is a follow-up.
+
+HHEM: process `Killed` (host RAM OOM) and notebook restarted. Cause: wrapper ran HHEM on CPU
+with batch size 8 on inputs up to ~10k tokens. Fix: GPU when available, batch size 1
+(`HHEM_DEVICE`, `HHEM_BATCH_SIZE` env overrides). Rerun pending.
 
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned

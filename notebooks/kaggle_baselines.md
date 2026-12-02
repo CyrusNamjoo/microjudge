@@ -32,16 +32,17 @@ tok = s.get_secret("GH_TOKEN")
 ```
 
 ```bash
-# Cell 3 – full runs (dev for threshold/calibration, test for reporting)
-!for v in minicheck-flan-t5-large minicheck-deberta-v3-large hhem-2.1-open lettucedetect-base; do \
-    for s in dev test; do \
-      python -m microjudge.eval.run --verifier $v --dataset llm-aggrefact --split $s --out results; \
-    done; done
+%%bash
+# Cell 3 – baselines on the standard subset (100 per source, seed 0).
+# Use %%bash, NOT "!" lines: in "!" lines Jupyter replaces $v with a Python variable named v.
+for v in minicheck-flan-t5-large minicheck-deberta-v3-large hhem-2.1-open lettucedetect-base; do
+  python -m microjudge.eval.run --verifier $v --dataset llm-aggrefact --split test --sample-per-source 100 --out results
+done
 ```
 
 ```bash
-# Cell 4 – comparison table for EXPERIMENT_LOG.md
-!python -m microjudge.eval.compare results/*_llm-aggrefact-test
+# Cell 4 – comparison table for EXPERIMENT_LOG.md (reference: first MiniCheck-FT5 run)
+!python -m microjudge.eval.compare results/*-sps100
 ```
 
 Then download the `results/` folder (Output tab) and share it, or commit the

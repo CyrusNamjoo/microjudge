@@ -11,6 +11,7 @@ here; nothing is assumed approved.
 | RQ-003 | Spike gates G1–G4 and decision rule | Are the gates falsifiable and sufficient? Any missing failure mode? | `docs/spike_plan.md` | pending |
 | RQ-004 | Domain set size (≥150, 50/50 by document) | Is this enough for the exploratory claims we make? Better split strategy? | `docs/spike_plan.md` | pending |
 | RQ-005 | Metric choice | Balanced accuracy as headline vs F1 on unsupported detection vs AURC — what should lead the README? | `eval/metrics.py`, ADR-007 | pending |
+| RQ-007 | Fairness of LettuceDetect comparison | It is trained on RAGTruth train and evaluated on LLM-AggreFact's RAGTruth subset; inputs >8,192 tokens are truncated by the library. How should results be reported? | EXPERIMENT_LOG EXP-001b | pending |
 | RQ-006 | Bootstrap implementation | Correctness of CI and paired-difference code; resamples with one class are skipped — acceptable? | `eval/metrics.py`, `tests/test_metrics.py` | pending |
 
 ## Recorded reviews
