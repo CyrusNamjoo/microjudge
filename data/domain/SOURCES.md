@@ -66,6 +66,12 @@ Generic templates (adapt per document):
 9. What is the maximum / minimum <amount> and when does it reset?
 10. How does this interact with <other policy or law> mentioned in the document?
 
-To get more *contradicted* examples without fabricating them yourself, you may also ask the
-AI to answer from memory first (no excerpt), then label that answer against the excerpt.
-Record which method produced each claim in the `generator` column.
+Claim-generation rounds (record the round in the `generator` column):
+- `chatgpt-with-excerpt` – excerpt + questions, plain "answer from the excerpt" prompt. Mostly supported
+  answers and some non-answers (drop those, LABELLING_GUIDE rule 7).
+- `chatgpt-forced-answer` – excerpt + questions, but the AI must answer every question and fall back to
+  general knowledge when the excerpt is silent. Mimics a RAG system that fills gaps; good source of
+  *unsupported* and *contradicted*.
+- `chatgpt-from-memory` – questions only, no excerpt; label the answers against the excerpt.
+  Good source of *contradicted* (numbers, conditions).
+Never write or edit claims yourself to reach a label: the set must contain only model-produced claims.

@@ -76,3 +76,14 @@ Because small binary verifiers already exist, MicroJudge's possible contribution
 (a) unsupported vs contradicted separation, (b) calibrated abstention + escalation,
 (c) robustness on enterprise-policy text, (d) a production-quality local service.
 The spike gates G2/G3 decide which of (a)–(c) survive. (d) alone is the PIVOT outcome.
+
+## ADR-012 Commit curated run outputs — Accepted (2026-12-02)
+**Context.** A Kaggle session restart deleted all run outputs; only the numbers copied into
+EXPERIMENT_LOG.md survived. Predictions are needed to rescore after metric or label-mapping changes
+(e.g. after the RAGTruth audit) without rerunning models.
+**Decision.** For every reported run, commit `predictions.jsonl`, `metrics.json`, `run.json` (and
+`calibration.json` / `metrics_rescored.json` when present) under `results/curated/<run>/`.
+They hold ids, labels and scores only, no document text, so dataset licences are not an issue.
+Each is ~100 KB per 1,000 examples.
+**Consequence.** Runs reported before this ADR (EXP-001 to EXP-004, EXP-002) have no committed
+predictions; they will be regenerated if a rescore is needed.

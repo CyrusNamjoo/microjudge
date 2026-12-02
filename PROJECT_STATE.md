@@ -31,6 +31,9 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 3. **Gated Hugging Face resources.** Both LLM-AggreFact (dataset) and HHEM (model) are
    gated. Owner must accept their terms and provide an `HF_TOKEN` Kaggle secret
    (first smoke run on 2026-12-02 failed on exactly this; see EXP-001).
+4. **Kaggle sessions are ephemeral.** A restart on 2026-12-02 wiped all predictions; numbers survive
+   in EXPERIMENT_LOG. Mitigation: Cell 0 (restore) and "Save results" cell in notebooks/kaggle_baselines.md;
+   curated outputs are now committed (ADR-012).
 
 ## Next actions
 | # | Action | Owner |

@@ -12,9 +12,46 @@ Kaggle notebook settings: **Accelerator: GPU T4 x2** (or P100), **Internet: On**
 4. **Kaggle secrets** (Add-ons → Secrets): `HF_TOKEN` and `GH_TOKEN`. Attach both to the notebook.
    Never paste tokens into cells, chat, or files.
 
+## After any session restart (run this first)
+Kaggle wipes `/kaggle/working` when a session ends or restarts (including idle timeouts).
+This cell restores everything; it is safe to rerun.
+
+```python
+# Cell 0 – setup after restart
+import os
+from kaggle_secrets import UserSecretsClient
+s = UserSecretsClient()
+os.environ["HF_TOKEN"] = s.get_secret("HF_TOKEN")
+tok = s.get_secret("GH_TOKEN")
+%cd /kaggle/working
+!rm -rf microjudge && git clone -q https://{tok}@github.com/CyrusNamjoo/microjudge.git
+!git clone -q https://github.com/ParticleMedia/RAGTruth.git 2>/dev/null || true
+%cd /kaggle/working/microjudge
+!pip install -q -e ".[baselines,dev]"
+```
+Paths after this cell: repo `/kaggle/working/microjudge`, RAGTruth `/kaggle/working/RAGTruth/dataset/`.
+
+## Save results before you leave
+Run outputs are lost on restart unless you download them. After each batch of runs:
+
+```bash
+%%bash
+cd /kaggle/working/microjudge
+mkdir -p results/curated
+for d in results/2*/; do
+  n=$(basename "$d"); mkdir -p "results/curated/$n"
+  cp "$d"/{predictions.jsonl,metrics.json,run.json} "results/curated/$n/" 2>/dev/null
+  cp "$d"/calibration.json "$d"/metrics_rescored.json "results/curated/$n/" 2>/dev/null || true
+done
+cd results && zip -qr /kaggle/working/curated.zip curated && ls -la /kaggle/working/curated.zip
+```
+Download `curated.zip` from the Output panel, unzip it into `results/curated/` in your local clone,
+then commit and push. Predictions contain only example ids, labels and scores (no document text),
+so they can live in the repo (DECISIONS.md, ADR-012).
+
 ## Cells
 ```python
-# Cell 1 – secrets, clone, install, unit tests
+# Cell 1 – secrets, clone, install, unit tests (first time; after a restart use Cell 0)
 import os
 from kaggle_secrets import UserSecretsClient
 s = UserSecretsClient()

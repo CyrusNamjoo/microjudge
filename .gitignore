@@ -9,6 +9,7 @@ dist/
 # Run outputs: commit only curated summaries (see EXPERIMENT_LOG.md)
 results/*
 !results/.gitkeep
+!results/curated/
 
 # Data: never commit downloaded benchmarks or private documents
 data/raw/
