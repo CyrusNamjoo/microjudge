@@ -5,7 +5,7 @@ _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 ## Current phase
 **Phase 0 — Feasibility spike, week 1.**
 Gates: **G1 met** (EXP-001) · **G3 met, modest effect** (EXP-004: escalating ~22% cuts error 20.5% → 15.6% for MiniCheck-FT5) ·
-**G2(b) provisionally met** (EXP-002: no verifier separates contradicted from unsupported; AUROC CIs include 0.5; mapping audit pending) · **G2(a) open** (domain set) · **G4 open** (CPU latency).
+**G2(b) provisionally met** (EXP-002: no verifier separates contradicted from unsupported; AUROC CIs include 0.5; mapping audit pending) · **G2(a) in progress** (domain set: 1/13 documents done, 29 examples, double-annotated κ=0.67) · **G4 open** (CPU latency).
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -26,8 +26,8 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 2. **No Hugging Face / GPU access in Claude's sandbox.** All model runs happen on the
    owner's Kaggle/Colab runtime. Consequence: dataset field names and model APIs in
    `loaders.py` and `verifiers/` are written from documentation and are **unverified**
-   until the first Kaggle run. LLM-AggreFact loader and MiniCheck wrapper are now confirmed
-   working (2026-12-02); RAGTruth loader, HHEM and LettuceDetect wrappers still unverified.
+   until the first Kaggle run. As of 2026-12-02 all loaders (LLM-AggreFact, RAGTruth) and all
+   wrappers (MiniCheck, HHEM, LettuceDetect) are confirmed working on real data.
 3. **Gated Hugging Face resources.** Both LLM-AggreFact (dataset) and HHEM (model) are
    gated. Owner must accept their terms and provide an `HF_TOKEN` Kaggle secret
    (first smoke run on 2026-12-02 failed on exactly this; see EXP-001).

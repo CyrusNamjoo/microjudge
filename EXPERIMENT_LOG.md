@@ -198,7 +198,24 @@ The RAGTruth loader worked on first contact with the real files.
    MiniCheck-FT5 is at chance on Data2txt (structured-data inputs serialised as JSON).
 **Caveats.** Depends on the ADR-003 mapping, which is not yet hand-checked. Blind audit tool added:
 `python -m microjudge.data.ragtruth_audit sample|score` (30 items, 10 per mapped label).
-## EXP-003 Baselines on domain set v0 — planned
+## EXP-003 Domain set v0 (enterprise policy) — in progress
+### Document 1: apsc-erl (APSC emergency response leave guidance, paras 9–28, 794 words) — 2026-12-02
+Questions: 18, written by Claude from the full document. Claims from three ChatGPT rounds (web search was
+on in round 2; marked `chatgpt-forced-answer-web`): with-excerpt (14 kept), forced-answer (7 kept after
+dedup), from-memory (10 kept). Non-answers and near-duplicates dropped per LABELLING_GUIDE rules 7–8.
+
+**Double annotation (ADR-013).** Owner labelled all 31 rows; Claude labelled blind.
+Excluding the 2 `unsure` rows (n=29): raw agreement **0.83**, Cohen's kappa **0.67**.
+All 24 claims from rounds 1–2 agreed; all 5 disagreements were from-memory paraphrases with subtle
+conditions ("20 days" vs "20 working days or 28 calendar days"; "such as" examples; "may request" vs
+"should be re-credited"; refusal grounds without the Commissioner condition). After discussion the owner's
+final label matched Claude's on all 5 (recorded in `notes`).
+
+Final labels: **18 supported, 9 unsupported, 2 contradicted** (n=29).
+
+**Issue:** contradictions are scarce (7%); target is roughly a third per label. From-memory is the only
+round that produced them. Changes for the next documents: more detail-trap questions (numbers, durations,
+who approves, exceptions) and an extra from-memory round with a smaller model, recorded in `generator`.
 ## EXP-004 Calibration and selective prediction (gate G3) — 2026-12-02 — done
 **Hypothesis.** After fitting threshold + temperature on dev, abstaining on the least confident
 examples lowers test error, with a paired-bootstrap CI excluding zero.

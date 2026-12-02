@@ -74,4 +74,6 @@ Claim-generation rounds (record the round in the `generator` column):
   *unsupported* and *contradicted*.
 - `chatgpt-from-memory` – questions only, no excerpt; label the answers against the excerpt.
   Good source of *contradicted* (numbers, conditions).
+- `<model>-from-memory` – the same from-memory round with a smaller / older model (e.g. a free small model),
+  which makes more detail errors. Added after apsc-erl produced only 2 contradictions out of 29.
 Never write or edit claims yourself to reach a label: the set must contain only model-produced claims.

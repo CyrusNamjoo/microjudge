@@ -87,3 +87,14 @@ They hold ids, labels and scores only, no document text, so dataset licences are
 Each is ~100 KB per 1,000 examples.
 **Consequence.** Runs reported before this ADR (EXP-001 to EXP-004, EXP-002) have no committed
 predictions; they will be regenerated if a rescore is needed.
+
+## ADR-013 Double annotation of the domain set — Accepted (2026-12-02)
+**Context.** The owner labels all domain claims. Claude also writes the questions and enters claims,
+so Claude labelling alone would make the set partly LLM-labelled; Claude "correcting" the owner's
+labels would anchor them.
+**Decision.** The owner's labels are primary. Claude labels every row independently and blind
+(without seeing the owner's labels; the owner does not see Claude's until finishing a document).
+Agreement (raw and Cohen's kappa) is reported per document; disagreements are discussed and the
+owner makes the final call, recorded in `notes`. Rows flagged `unsure` stay out of the set.
+**First result.** apsc-erl, first 14 owner labels: 13/14 agree; the one disagreement is a flagged
+row (r1-q15, training).
