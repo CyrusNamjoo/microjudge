@@ -61,8 +61,11 @@ Update 2026-12-02: pinned to `de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8` (default
 
 ## ADR-010 Long inputs for unlimited-context verifiers — Accepted (2026-12-02)
 **Context.** HHEM OOMs on long LLM-AggreFact documents even at batch size 1 on a 16 GB GPU.
-**Decision.** Score on the full input first; only on out-of-memory, chunk the document
-(400 words, 50 overlap) and take the max chunk score. Record how many examples fell back.
+**Decision (revised same day).** Chunk the document (400 words, 50 overlap; max chunk score)
+whenever it exceeds 2,000 words; otherwise score the full input, with chunking as a last-resort
+OOM fallback. Record how many examples were chunked.
+*First version* (chunk only after an OOM) was rejected: it made results depend on GPU memory,
+and the fallback failed because memory is not freed inside the `except` block.
 **Alternatives.** Always truncate (silently drops evidence); always chunk (changes HHEM's
 intended setting for every example); larger GPU (not available for free).
 **Consequences.** HHEM results are "HHEM with chunked fallback" and are labelled as such.

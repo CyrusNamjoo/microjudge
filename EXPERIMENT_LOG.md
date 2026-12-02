@@ -139,6 +139,14 @@ Fix: per-example full-input scoring with an OOM fallback that chunks the documen
 run.json (`n_chunked_fallback`). HHEM revision pinned to `de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8`
 (seen in the traceback). Reported HHEM numbers must state the fallback count (RQ-008).
 
+**Attempt 4 (2026-12-02) — OOM fallback itself OOMed.** The first chunk failed with only 18 MiB free:
+the failed full-length forward's tensors were still referenced while code ran inside the `except`
+block, so `empty_cache()` could not release them. Estimated length of the failing document from the
+6.89 GiB attention allocation (12 heads × L² × 4 bytes): L ≈ 12k tokens.
+Fix (ADR-010 revised): chunk deterministically when the document exceeds 2,000 words
+(`HHEM_MAX_WORDS`), so results don't depend on GPU size; any remaining OOM is handled after leaving
+the `except` block. run.json key renamed to `n_chunked`.
+
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned
 ## EXP-004 Calibration and risk–coverage — planned

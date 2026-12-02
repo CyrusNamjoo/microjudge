@@ -9,15 +9,17 @@ hypothesis = response.
 
 Memory: HHEM has no fixed context limit and attention memory grows
 quadratically with input length. Run history (2026-12-02):
-  1. CPU, batch 8      -> host RAM OOM (process killed).
-  2. GPU T4, batch 1   -> CUDA OOM on a single long example (5.5 GiB request).
-Current behaviour: score each example on its full input; if that raises an
-out-of-memory error, split the premise into overlapping word chunks, score each
-chunk against the claim, and take the maximum P(supported) (the aggregation
-MiniCheck uses for long documents). The number of chunked examples is recorded
-in run.json (``n_chunked_fallback``) because it makes HHEM's setting differ
-from its intended unlimited-context use. Override device/batch with
-HHEM_DEVICE / HHEM_BATCH_SIZE.
+  1. CPU, batch 8           -> host RAM OOM (process killed).
+  2. GPU T4, batch 1        -> CUDA OOM on one long example (~12k tokens).
+  3. OOM-triggered chunking -> chunk also OOMed: memory from the failed forward
+     was still referenced inside the ``except`` block, so it could not be freed.
+Current behaviour (ADR-010, revised):
+  * documents longer than HHEM_MAX_WORDS words (default 2000) are chunked
+    up front (400 words, 50 overlap; max P(supported) over chunks). A fixed
+    rule keeps results independent of GPU size.
+  * shorter documents are scored whole; if that still OOMs, memory is freed
+    *after* leaving the except block and the example is chunked.
+``n_chunked`` in run.json counts chunked examples.
 """
 
 from __future__ import annotations
@@ -55,6 +57,7 @@ class HHEMVerifier(Verifier):
 
         self.revision = revision or os.environ.get("HHEM_REVISION", HHEM_DEFAULT_REVISION)
         self.n_chunked = 0
+        self.max_words = int(os.environ.get("HHEM_MAX_WORDS", "2000"))
         self.batch_size = batch_size or int(os.environ.get("HHEM_BATCH_SIZE", "1"))
         self.device = device or os.environ.get("HHEM_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
         self._model = AutoModelForSequenceClassification.from_pretrained(
@@ -73,19 +76,25 @@ class HHEMVerifier(Verifier):
             out = out.detach().float().cpu().numpy()
         return np.asarray(out, dtype=float).reshape(-1).tolist()
 
+    def _score_chunked(self, e: Example) -> float:
+        self.n_chunked += 1
+        q = f"\n\nQuestion: {e.question}" if e.question else ""
+        return max(self._score([(c + q, e.claim)])[0] for c in chunk_words(e.document))
+
     def _score_one(self, e: Example) -> float:
         import torch
 
-        premise = self._premise(e)
+        if len(e.document.split()) > self.max_words:
+            return self._score_chunked(e)
+        oom = False
         try:
-            return self._score([(premise, e.claim)])[0]
+            return self._score([(self._premise(e), e.claim)])[0]
         except torch.OutOfMemoryError:
-            if self.device == "cuda":
-                torch.cuda.empty_cache()
-            self.n_chunked += 1
-            q = f"\n\nQuestion: {e.question}" if e.question else ""
-            chunks = chunk_words(e.document)
-            return max(self._score([(c + q, e.claim)])[0] for c in chunks)
+            oom = True
+        # Outside the except block the failed forward's tensors are unreferenced and can be freed.
+        if oom and self.device == "cuda":
+            torch.cuda.empty_cache()
+        return self._score_chunked(e)
 
     def predict_proba(self, examples: Sequence[Example]) -> np.ndarray:
         import torch
@@ -106,4 +115,5 @@ class HHEMVerifier(Verifier):
     def info(self) -> dict:
         return {"name": self.name, "hf_id": HHEM_ID, "revision": self.revision,
                 "device": self.device, "batch_size": self.batch_size,
-                "n_chunked_fallback": self.n_chunked, "chunking": "400 words, 50 overlap, max over chunks"}
+                "n_chunked": self.n_chunked, "max_words_before_chunking": self.max_words,
+                "chunking": "400 words, 50 overlap, max over chunks"}
