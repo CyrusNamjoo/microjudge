@@ -3,7 +3,9 @@
 _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 
 ## Current phase
-**Phase 0 — Feasibility spike, week 1. G1 met; all 4 baselines measured on the standard subset; G3 (calibration/abstention) next.**
+**Phase 0 — Feasibility spike, week 1.**
+Gates: **G1 met** (EXP-001) · **G3 met, modest effect** (EXP-004: escalating ~22% cuts error 20.5% → 15.6% for MiniCheck-FT5) ·
+**G2 open** (needs RAGTruth subtype separation + domain set) · **G4 open** (CPU latency).
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -39,8 +41,9 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 4 | ~~Macro CI~~ — 0.769 [0.735, 0.802] contains published 0.750 → **G1 met** | Claude |
 | 5a | ~~LettuceDetect, MiniCheck-DeBERTa on the standard subset~~ (done; MiniCheck-FT5 strongest, all miscalibrated ECE 0.14–0.17; EXP-001b) | Owner/Claude |
 | 5a' | ~~HHEM~~ (done: lowest macro BAcc 0.717 but best ECE 0.094 and AURC 0.123; EXP-001b) | Owner/Claude |
-| 6 | Dev runs for all 4 verifiers (100/source) + `eval.calibrate` → gate G3 (EXP-004) | Owner runs, Claude analyses |
-| 5b | Start collecting public policy documents (spike task 4) | Owner |
+| 6 | ~~Dev runs + calibration → G3~~ (met; EXP-004) | Owner/Claude |
+| 7 | RAGTruth test split (300 per task type) for all 4 verifiers → G2(b) subtype separation (EXP-002) | Owner runs, Claude analyses |
+| 8 | Collect 10–15 public policy documents + start labelling (domain set, G2(a)) | Owner |
 
 ## Pending owner decisions
 - Repository licence (none chosen yet; MIT is the common default for portfolio projects).

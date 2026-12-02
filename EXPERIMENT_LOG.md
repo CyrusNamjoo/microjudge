@@ -176,5 +176,35 @@ with the new `python -m microjudge.eval.calibrate DEV_RUN TEST_RUN`.
 
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned
-## EXP-004 Calibration and risk–coverage — planned
+## EXP-004 Calibration and selective prediction (gate G3) — 2026-12-02 — done
+**Hypothesis.** After fitting threshold + temperature on dev, abstaining on the least confident
+examples lowers test error, with a paired-bootstrap CI excluding zero.
+**Config.** Dev and test: LLM-AggreFact, 100 per source, seed 0 (n=1100 each). Threshold maximises dev
+pooled BAcc; temperature minimises dev NLL; confidence cut-off answers 80% of dev; all applied
+unchanged to test. Tool: `python -m microjudge.eval.calibrate`.
+
+Dev results (macro BAcc [95% CI]): MC-FT5 0.735 [0.701, 0.769] · MC-DeBERTa 0.727 [0.696, 0.756] ·
+HHEM 0.743 [0.708, 0.778] · LettuceDetect 0.703 [0.670, 0.732].
+
+| Verifier | Dev thr | T | Test macro BAcc @0.5 → @dev-thr | Test ECE before → after | Test coverage | Test risk full → answered | Risk reduction [95% CI] |
+|---|---|---|---|---|---|---|---|
+| MiniCheck-FT5 | 0.52 | 2.20 | 0.769 → 0.777 | 0.139 → 0.074 | 0.78 | 0.205 → 0.156 | 0.049 [0.034, 0.064] |
+| MiniCheck-DeBERTa | 0.41 | 2.41 | 0.746 → 0.749 | 0.168 → 0.130 | 0.76 | 0.239 → 0.195 | 0.044 [0.028, 0.060] |
+| HHEM-2.1 | 0.69 | 1.56 | 0.717 → 0.720 | 0.094 → 0.043 | 0.81 | 0.225 → 0.189 | 0.036 [0.022, 0.051] |
+| LettuceDetect | 0.49 | 7.65 | 0.729 → 0.727 | 0.168 → 0.083 | 0.78 | 0.199 → 0.170 | 0.029 [0.015, 0.044] |
+
+**Conclusions.**
+1. **G3 met** for all four verifiers: risk-reduction CIs exclude zero.
+2. Practical size is modest: ~20–24% of examples escalated buys a 3–5 point absolute
+   (15–24% relative) error reduction. MiniCheck-FT5 is best (20.5% → 15.6%). Even after
+   abstention, roughly 1 in 6 answered examples is wrong. Binary verifier confidence carries
+   limited information → real room for a better-calibrated / specialised verifier or smarter escalation.
+3. Dev-tuned thresholds change macro BAcc by ≤0.008. The EXP-001b hypothesis that HHEM's low
+   accuracy was a threshold artefact is **refuted** (its threshold moved to 0.69, accuracy did not).
+4. All models are overconfident (T > 1). Temperature scaling roughly halves ECE for MC-FT5, HHEM and
+   LettuceDetect (T = 7.65, the most overconfident); less effective for MC-DeBERTa (0.168 → 0.130).
+5. Model ranking is not stable across splits (dev: HHEM best macro; test: MC-FT5 best) and CIs overlap.
+   No single baseline clearly dominates; MiniCheck-FT5 is the most consistent and the default reference.
+**Caveats.** One operating point (80% dev coverage) shown; full risk–coverage curves not yet plotted.
+Standard subset only (100 per source).
 ## EXP-005 CPU latency — planned
