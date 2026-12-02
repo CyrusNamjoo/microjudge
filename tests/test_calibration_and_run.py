@@ -93,3 +93,49 @@ def test_hhem_chunk_words():
     assert chunks[0].split()[-50:] == chunks[1].split()[:50]  # overlap kept
     covered = set(w for c in chunks for w in c.split())
     assert covered == set(text.split())  # nothing dropped
+
+
+class _Noisy(Verifier):
+    """Overconfident, threshold-shifted verifier: informative but miscalibrated."""
+
+    name = "noisy"
+
+    def __init__(self, seed):
+        self.rng = np.random.default_rng(seed)
+
+    def predict_proba(self, examples):
+        y = np.array([e.binary_label for e in examples])
+        z = (y - 0.3) * 2.0 + self.rng.normal(0, 1.2, len(y))
+        return 1 / (1 + np.exp(-4 * z))
+
+
+def _big(n, seed):
+    rng = np.random.default_rng(seed)
+    return [Example(id=f"x{seed}-{i}", document="d", claim="c",
+                    label=Label.SUPPORTED if rng.random() < 0.6 else Label.NOT_SUPPORTED,
+                    source=f"s{i % 3}") for i in range(n)]
+
+
+def test_calibrate_dev_to_test(tmp_path):
+    from microjudge.eval.calibrate import calibrate
+
+    evaluate(_Noisy(1), _big(800, 1), tmp_path, "dev", {"split": "dev"})
+    evaluate(_Noisy(2), _big(800, 2), tmp_path, "test", {"split": "test"})
+    r = calibrate(tmp_path / "dev", tmp_path / "test", coverage=0.8)
+    t = r["test"]
+    assert r["fitted_on_dev"]["temperature"] > 1.5  # detects overconfidence
+    assert t["ece_after"] < t["ece_before"]
+    sel = t["selective"]
+    assert 0.7 < sel["test_coverage"] < 0.9
+    assert sel["risk_answered"] < sel["risk_full_coverage"]
+    assert sel["risk_reduction"]["lo"] > 0
+    assert (tmp_path / "test" / "calibration.json").exists()
+
+
+def test_calibrate_refuses_same_split(tmp_path):
+    from microjudge.eval.calibrate import calibrate
+
+    evaluate(_Noisy(1), _big(200, 1), tmp_path, "a", {"split": "test"})
+    evaluate(_Noisy(2), _big(200, 2), tmp_path, "b", {"split": "test"})
+    with pytest.raises(ValueError, match="same split"):
+        calibrate(tmp_path / "a", tmp_path / "b")

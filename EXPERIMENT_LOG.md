@@ -82,7 +82,7 @@ Decision: skip the full ~29k-example test run for now to save GPU quota; the str
 A full run is deferred to the final benchmark (Phase 4).
 **Status: done.**
 
-## EXP-001b Other baselines on the standard subset — partly done (HHEM pending)
+## EXP-001b Other baselines on the standard subset — done
 HHEM-2.1-Open, LettuceDetect-base, MiniCheck-DeBERTa-v3-L on `llm-aggrefact/test --sample-per-source 100 --seed 0`;
 compare with `python -m microjudge.eval.compare` (reference: MiniCheck-FT5).
 Attempt 1 (2026-12-02) failed before inference: notebook used `!for v in ...; $v`, and IPython
@@ -146,6 +146,33 @@ block, so `empty_cache()` could not release them. Estimated length of the failin
 Fix (ADR-010 revised): chunk deterministically when the document exceeds 2,000 words
 (`HHEM_MAX_WORDS`), so results don't depend on GPU size; any remaining OOM is handled after leaving
 the `except` block. run.json key renamed to `n_chunked`.
+
+**Attempt 5 (2026-12-02) — HHEM done.** Run `20261202T012556Z_hhem-2.1-open_llm-aggrefact-test-sps100`,
+revision `de9a5e6…`, T4, batch 1; **38/1100 examples (3.5%) chunked** (documents > 2,000 words).
+
+Complete baseline table, standard subset (n=1100, threshold 0.5, no tuning):
+
+| Verifier | Macro BAcc [95% CI] | Pooled BAcc | ECE | AURC | s/example | Δ pooled vs MC-FT5 [95% CI] |
+|---|---|---|---|---|---|---|
+| MiniCheck-Flan-T5-L | **0.769** [0.735, 0.802] | 0.793 | 0.139 | 0.135 | 0.467 | ref |
+| MiniCheck-DeBERTa-v3-L | 0.746 [0.709, 0.777] | 0.764 | 0.168 | 0.164 | 0.330 | −0.028 [−0.054, −0.004] |
+| LettuceDetect-base | 0.729 [0.695, 0.762] | 0.782 | 0.168 | 0.154 | **0.102** | −0.011 [−0.040, +0.016] |
+| HHEM-2.1-Open (chunked >2k words) | 0.717 [0.682, 0.755] | 0.779 | **0.094** | **0.123** | 0.120 | −0.014 [−0.040, +0.013] |
+
+HHEM per source: CNN 0.656, XSum 0.736, ClaimVerify 0.781, ExpertQA 0.501, FactCheck-GPT 0.752,
+Lfqa 0.858, RAGTruth 0.644, Reveal 0.866, MediaS 0.750, MeetB 0.585, Wice 0.762.
+
+Observations:
+1. Accuracy at a fixed 0.5 threshold and usefulness for abstention disagree. HHEM has the lowest
+   macro BAcc but the best calibration (ECE 0.094) and the best risk–coverage ranking (AURC 0.123).
+   A fixed 0.5 threshold may simply be wrong for some models; this needs dev-tuned thresholds before
+   any ranking is final.
+2. ExpertQA is near chance for every model except MiniCheck (0.50–0.61): a shared hard case worth
+   inspecting in the error analysis.
+3. Only MiniCheck-DeBERTa is distinguishable from MiniCheck-FT5 on pooled BAcc.
+
+**Status: done.** Next: EXP-004 (dev runs → threshold + temperature on dev → evaluate on test; gate G3)
+with the new `python -m microjudge.eval.calibrate DEV_RUN TEST_RUN`.
 
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned

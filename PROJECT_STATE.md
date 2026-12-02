@@ -3,7 +3,7 @@
 _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 
 ## Current phase
-**Phase 0 — Feasibility spike, week 1. Gate G1 met (harness reproduces published MiniCheck macro BAcc within CI).**
+**Phase 0 — Feasibility spike, week 1. G1 met; all 4 baselines measured on the standard subset; G3 (calibration/abstention) next.**
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -38,7 +38,8 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 3 | ~~Stratified test run (100/source)~~ — macro BAcc 0.769 vs published 0.750; G1 tentatively met (EXP-001) | Owner/Claude |
 | 4 | ~~Macro CI~~ — 0.769 [0.735, 0.802] contains published 0.750 → **G1 met** | Claude |
 | 5a | ~~LettuceDetect, MiniCheck-DeBERTa on the standard subset~~ (done; MiniCheck-FT5 strongest, all miscalibrated ECE 0.14–0.17; EXP-001b) | Owner/Claude |
-| 5a' | Rerun HHEM with the OOM fix (GPU, batch 1) | Owner runs |
+| 5a' | ~~HHEM~~ (done: lowest macro BAcc 0.717 but best ECE 0.094 and AURC 0.123; EXP-001b) | Owner/Claude |
+| 6 | Dev runs for all 4 verifiers (100/source) + `eval.calibrate` → gate G3 (EXP-004) | Owner runs, Claude analyses |
 | 5b | Start collecting public policy documents (spike task 4) | Owner |
 
 ## Pending owner decisions

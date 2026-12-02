@@ -45,6 +45,19 @@ done
 !python -m microjudge.eval.compare results/*-sps100
 ```
 
+```bash
+%%bash
+# Cell 5 – dev runs + calibration (spike gate G3). Thresholds/temperature are fitted on dev only.
+for v in minicheck-flan-t5-large minicheck-deberta-v3-large hhem-2.1-open lettucedetect-base; do
+  python -m microjudge.eval.run --verifier $v --dataset llm-aggrefact --split dev --sample-per-source 100 --out results
+done
+for v in minicheck-flan-t5-large minicheck-deberta-v3-large hhem-2.1-open lettucedetect-base; do
+  dev=$(ls -d results/*_${v}_llm-aggrefact-dev-sps100 | tail -1)
+  test=$(ls -d results/*_${v}_llm-aggrefact-test-sps100 | tail -1)
+  python -m microjudge.eval.calibrate "$dev" "$test"
+done
+```
+
 Then download the `results/` folder (Output tab) and share it, or commit the
 `metrics.json` + `run.json` files of each run under `results/curated/`.
 
