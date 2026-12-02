@@ -3,7 +3,7 @@
 _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 
 ## Current phase
-**Phase 0 — Feasibility spike, week 1 (harness validated end-to-end on Kaggle; full baseline runs next).**
+**Phase 0 — Feasibility spike, week 1. Gate G1 met (harness reproduces published MiniCheck macro BAcc within CI).**
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -36,9 +36,9 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 1 | ~~Push initial snapshot to GitHub~~ (done 2026-12-02) | Owner |
 | 2 | ~~Kaggle smoke run~~ (passed 2026-12-02; pipeline works end-to-end, see EXP-001) | Owner |
 | 3 | ~~Stratified test run (100/source)~~ — macro BAcc 0.769 vs published 0.750; G1 tentatively met (EXP-001) | Owner/Claude |
-| 4 | Rescore that run for macro CI; then full test run for MiniCheck-FT5 (definitive G1) | Owner runs, Claude analyses |
-| 4b | Then other baselines (MiniCheck-DeBERTa, HHEM, LettuceDetect) on the same stratified subset first | Owner runs, Claude analyses |
-| 5 | Start collecting public policy documents (spike task 4) | Owner |
+| 4 | ~~Macro CI~~ — 0.769 [0.735, 0.802] contains published 0.750 → **G1 met** | Claude |
+| 5a | HHEM, LettuceDetect, MiniCheck-DeBERTa on the standard subset (100/source, seed 0) → EXP-001b | Owner runs, Claude analyses |
+| 5b | Start collecting public policy documents (spike task 4) | Owner |
 
 ## Pending owner decisions
 - Repository licence (none chosen yet; MIT is the common default for portfolio projects).

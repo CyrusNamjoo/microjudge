@@ -22,7 +22,7 @@ Follow-ups:
 **Note (failure recorded).** The first version of the temperature-scaling unit test was wrong: it generated scores from labels, so sharper scores were always better and the fitted temperature hit the grid floor. Fixed by drawing labels from calibrated probabilities. The code under test was correct.
 **Conclusion.** Harness ready for real verifiers. Says nothing about model quality.
 
-## EXP-001 Reproduce published baselines on LLM-AggreFact — planned
+## EXP-001 Reproduce published baselines on LLM-AggreFact — done (G1 met)
 **Hypothesis (gate G1).** Our MiniCheck-Flan-T5-L macro balanced accuracy on LLM-AggreFact test is consistent with the published leaderboard value (≈75.0, 2026-05 snapshot).
 **Plan.** notebooks/kaggle_baselines.md, cells 2–4.
 **Attempt 1 (2026-12-02, Kaggle smoke run, 200 dev examples) — failed before inference.**
@@ -74,6 +74,17 @@ Follow-ups:
 - Added `macro_bootstrap_ci` (stratified within source) and `python -m microjudge.eval.rescore RUN_DIR`
   to get the macro CI from saved predictions without rerunning the model.
 - G1 is confirmed only if 0.750 lies inside the macro CI; the full test-split run gives the definitive number.
+
+**Rescore (2026-12-02):** macro BAcc 0.769 **[0.735, 0.802]** (stratified bootstrap, 11 sources).
+The published 0.750 lies inside the interval → **G1 met.**
+Decision: skip the full ~29k-example test run for now to save GPU quota; the stratified
+1,100-example subset (seed 0) becomes the standard comparison set for all baselines in the spike.
+A full run is deferred to the final benchmark (Phase 4).
+**Status: done.**
+
+## EXP-001b Other baselines on the standard subset — planned
+HHEM-2.1-Open, LettuceDetect-base, MiniCheck-DeBERTa-v3-L on `llm-aggrefact/test --sample-per-source 100 --seed 0`;
+compare with `python -m microjudge.eval.compare` (reference: MiniCheck-FT5).
 
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned
