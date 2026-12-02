@@ -96,3 +96,13 @@ def test_subtype_separation_no_signal():
     p = [0.2] * 60 + [0.9] * 10  # same score for both subtypes
     r = M.subtype_separation(labels, p, n_boot=100)
     assert r["point"] == 0.5 and r["lo"] <= 0.5 <= r["hi"]
+
+
+def test_macro_bootstrap_ci_matches_per_group_mean():
+    rng = np.random.default_rng(3)
+    y = rng.integers(0, 2, 600)
+    p = np.clip(y * 0.5 + rng.random(600) * 0.5, 0, 1)
+    g = np.repeat(["a", "b", "c"], 200)
+    ci = M.macro_bootstrap_ci(y, p, g, n_boot=200)
+    assert ci["point"] == pytest.approx(M.per_group(y, p, g)["_macro"])
+    assert ci["lo"] <= ci["point"] <= ci["hi"] and ci["n_groups"] == 3

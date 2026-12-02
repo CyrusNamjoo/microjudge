@@ -41,6 +41,40 @@ Confirmed from metrics.json: positive_rate 0.965, only 7 negative examples, all 
 Lesson: `--limit` takes the first N rows; smoke tests are fine, but any subsample used for
 numbers must be stratified by source. Added `--sample-per-source N` (seeded) to `eval/run.py`.
 
+**Attempt 3 (2026-12-02) — stratified subset, 100 per source, test split.**
+Run `20261201T235835Z_minicheck-flan-t5-large_llm-aggrefact-test-sps100`, n=1100 (11 sources × 100), threshold 0.5.
+Pooled BAcc 0.793 [0.768, 0.816]. **Macro BAcc 0.769** (leaderboard headline metric; CI pending, see below).
+
+| Source | Ours (n=100) | Published* | Δ |
+|---|---|---|---|
+| AggreFact-CNN | 0.834 | 0.699 | +13.5 |
+| AggreFact-XSum | 0.740 | 0.743 | −0.3 |
+| TofuEval-MediaS | 0.758 | 0.736 | +2.2 |
+| TofuEval-MeetB | 0.708 | 0.773 | −6.5 |
+| Wice | 0.744 | 0.722 | +2.2 |
+| Reveal | 0.926 | 0.862 | +6.4 |
+| ClaimVerify | 0.751 | 0.746 | +0.5 |
+| FactCheck-GPT | 0.870 | 0.747 | +12.3 |
+| ExpertQA | 0.571 | 0.590 | −1.9 |
+| Lfqa | 0.879 | 0.852 | +2.7 |
+| RAGTruth | 0.674 | 0.780 | −10.6 |
+| **Macro** | **0.769** | **0.750** | **+1.9** |
+
+\*Published = MiniCheck-Flan-T5-L row of an LLM-AggreFact leaderboard mirror (imported 2026-05-29).
+The column-to-dataset mapping is **assumed** from the official leaderboard's column order and is
+consistent with distinctive values (ExpertQA lowest, Reveal highest); verify against
+llm-aggrefact.github.io before citing.
+
+Interpretation: macro is within ~2 points of the published value, so **G1 is tentatively met**.
+Per-source differences of ±10 points are within plausible noise at n=100 per source
+(per-source BAcc CIs are roughly ±10 points, wider where negatives are rare, e.g. CNN).
+RAGTruth (−10.6) is flagged because the domain hypothesis depends on RAG-style data.
+
+Follow-ups:
+- Added `macro_bootstrap_ci` (stratified within source) and `python -m microjudge.eval.rescore RUN_DIR`
+  to get the macro CI from saved predictions without rerunning the model.
+- G1 is confirmed only if 0.750 lies inside the macro CI; the full test-split run gives the definitive number.
+
 ## EXP-002 Baselines on RAGTruth (ternary-derived) — planned
 ## EXP-003 Baselines on domain set v0 — planned
 ## EXP-004 Calibration and risk–coverage — planned

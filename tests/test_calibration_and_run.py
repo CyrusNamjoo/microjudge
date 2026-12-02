@@ -70,3 +70,14 @@ def test_sample_per_source_covers_every_source():
     assert {e.source for e in s} == {"a", "b"}
     assert sample_per_source(ex, 5, seed=1) == s  # deterministic
     assert len(sample_per_source(ex, 100)) == 40  # caps at group size
+
+
+def test_rescore_reproduces_metrics(tmp_path):
+    from microjudge.eval.rescore import rescore
+
+    ex = _examples()
+    r = evaluate(_Oracle(), ex, tmp_path, "o", {})
+    m = rescore(tmp_path / "o")
+    assert m["balanced_accuracy"]["point"] == r["metrics"]["balanced_accuracy"]["point"]
+    assert m["macro_balanced_accuracy"]["point"] == 1.0
+    assert (tmp_path / "o" / "metrics_rescored.json").exists()

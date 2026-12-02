@@ -30,7 +30,7 @@ from typing import Sequence
 
 import numpy as np
 
-from microjudge.eval.metrics import per_group, subtype_separation, summarize
+from microjudge.eval.metrics import macro_bootstrap_ci, per_group, subtype_separation, summarize
 from microjudge.schema import Example, Label, load_examples, write_jsonl
 from microjudge.verifiers import available, get_verifier
 from microjudge.verifiers.base import Verifier, check_scores
@@ -90,7 +90,10 @@ def evaluate(
 
     y = np.array([e.binary_label for e in examples])
     metrics = summarize(y, p, threshold=threshold)
-    metrics["per_source_balanced_accuracy"] = per_group(y, p, [e.source for e in examples], threshold)
+    sources = [e.source for e in examples]
+    metrics["per_source_balanced_accuracy"] = per_group(y, p, sources, threshold)
+    if len(set(sources)) > 1:
+        metrics["macro_balanced_accuracy"] = macro_bootstrap_ci(y, p, sources, threshold)
     labels = [e.label for e in examples]
     if Label.CONTRADICTED in labels and Label.UNSUPPORTED in labels:
         metrics["subtype_separation_auroc"] = subtype_separation(labels, p)
@@ -148,7 +151,13 @@ def main(argv: list[str] | None = None) -> int:
     res = evaluate(verifier, examples, Path(args.out), run_name, vars(args), args.threshold)
     b = res["metrics"]["balanced_accuracy"]
     print(f"{args.verifier} on {args.dataset}/{args.split} (n={b['n']}): "
-          f"BAcc {b['point']:.3f} [{b['lo']:.3f}, {b['hi']:.3f}]  -> {res['dir']}")
+          f"pooled BAcc {b['point']:.3f} [{b['lo']:.3f}, {b['hi']:.3f}]  -> {res['dir']}")
+    mac = res["metrics"].get("macro_balanced_accuracy")
+    if mac:
+        print(f"macro BAcc over {mac['n_groups']} sources: {mac['point']:.3f} [{mac['lo']:.3f}, {mac['hi']:.3f}]")
+        for k, v in res["metrics"]["per_source_balanced_accuracy"].items():
+            if k != "_macro":
+                print(f"  {k}: {v:.3f}")
     return 0
 
 

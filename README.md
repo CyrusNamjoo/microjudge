@@ -7,7 +7,8 @@ Given a document and a claim, MicroJudge decides whether the claim is
 (the document says otherwise), returns a calibrated confidence, and abstains
 when it is unsure so the case can be escalated.
 
-> Status: **feasibility spike, week 0.** No model results yet. Nothing below is
+> Status: **feasibility spike, week 1.** Harness reproduces published MiniCheck
+> numbers approximately (EXPERIMENT_LOG, EXP-001). No MicroJudge model yet; nothing below is
 > a performance claim. See [PROJECT_STATE.md](PROJECT_STATE.md).
 
 ## Why
@@ -30,6 +31,7 @@ See [docs/competitive_landscape.md](docs/competitive_landscape.md) for what alre
 | `src/microjudge/eval/metrics.py` | Balanced accuracy, P/R/F1, ECE, risk–coverage, AUROC, bootstrap CIs |
 | `src/microjudge/eval/run.py` | CLI: run a verifier on a dataset, save predictions + metrics |
 | `src/microjudge/eval/compare.py` | Markdown comparison table with paired-bootstrap deltas |
+| `src/microjudge/eval/rescore.py` | Recompute metrics from saved predictions (no model) |
 | `src/microjudge/calibration.py` | Temperature scaling |
 | `docs/` | Scope, competitive landscape, spike plan |
 | `data/domain/` | Labelling guide and format example for the enterprise-policy set |

@@ -35,8 +35,9 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 |---|---|---|
 | 1 | ~~Push initial snapshot to GitHub~~ (done 2026-12-02) | Owner |
 | 2 | ~~Kaggle smoke run~~ (passed 2026-12-02; pipeline works end-to-end, see EXP-001) | Owner |
-| 3 | Fix any loader/API mismatches from the smoke run | Claude |
-| 4 | Full baseline runs on LLM-AggreFact dev+test → gate G1 | Owner runs, Claude analyses |
+| 3 | ~~Stratified test run (100/source)~~ — macro BAcc 0.769 vs published 0.750; G1 tentatively met (EXP-001) | Owner/Claude |
+| 4 | Rescore that run for macro CI; then full test run for MiniCheck-FT5 (definitive G1) | Owner runs, Claude analyses |
+| 4b | Then other baselines (MiniCheck-DeBERTa, HHEM, LettuceDetect) on the same stratified subset first | Owner runs, Claude analyses |
 | 5 | Start collecting public policy documents (spike task 4) | Owner |
 
 ## Pending owner decisions

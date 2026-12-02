@@ -223,3 +223,37 @@ def per_group(y, p, groups, threshold: float = 0.5) -> dict[str, float]:
             out[str(g)] = balanced_accuracy(y[m], p[m], threshold)
     out["_macro"] = float(np.mean(list(out.values()))) if out else float("nan")
     return out
+
+
+def macro_bootstrap_ci(
+    y, p, groups, threshold: float = 0.5, n_boot: int = 1000, alpha: float = 0.05, seed: int = 0
+) -> dict[str, float]:
+    """CI for the macro (per-group mean) balanced accuracy, the LLM-AggreFact headline.
+
+    Stratified bootstrap: each group is resampled within itself, so every replicate keeps
+    the same groups and group sizes. Groups lacking both classes are excluded throughout.
+    """
+    y, p = _validate(y, p)
+    groups = np.asarray(groups)
+    idx_by_group = [np.where(groups == g)[0] for g in sorted(set(groups.tolist()))]
+    idx_by_group = [ix for ix in idx_by_group if len(np.unique(y[ix])) == 2]
+    if not idx_by_group:
+        raise ValueError("No group contains both classes")
+    rng = np.random.default_rng(seed)
+
+    def macro(sel_groups):
+        vals = []
+        for ix in sel_groups:
+            if len(np.unique(y[ix])) < 2:
+                return None
+            vals.append(balanced_accuracy(y[ix], p[ix], threshold))
+        return float(np.mean(vals))
+
+    point = macro(idx_by_group)
+    stats = []
+    for _ in range(n_boot):
+        m = macro([rng.choice(ix, len(ix)) for ix in idx_by_group])
+        if m is not None:
+            stats.append(m)
+    lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])
+    return {"point": point, "lo": float(lo), "hi": float(hi), "n_groups": len(idx_by_group)}
