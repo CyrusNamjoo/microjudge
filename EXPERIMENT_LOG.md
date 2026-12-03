@@ -204,18 +204,48 @@ Questions: 18, written by Claude from the full document. Claims from three ChatG
 on in round 2; marked `chatgpt-forced-answer-web`): with-excerpt (14 kept), forced-answer (7 kept after
 dedup), from-memory (10 kept). Non-answers and near-duplicates dropped per LABELLING_GUIDE rules 7–8.
 
-**Double annotation (ADR-013).** Owner labelled all 31 rows; Claude labelled blind.
+**Double annotation (ADR-013).** Annotators A and B labelled all 31 rows independently.
 Excluding the 2 `unsure` rows (n=29): raw agreement **0.83**, Cohen's kappa **0.67**.
 All 24 claims from rounds 1–2 agreed; all 5 disagreements were from-memory paraphrases with subtle
 conditions ("20 days" vs "20 working days or 28 calendar days"; "such as" examples; "may request" vs
-"should be re-credited"; refusal grounds without the Commissioner condition). After discussion the owner's
-final label matched Claude's on all 5 (recorded in `notes`).
+"should be re-credited"; refusal grounds without the Commissioner condition). All 5 were resolved by
+discussion (recorded in `notes`).
 
 Final labels: **18 supported, 9 unsupported, 2 contradicted** (n=29).
 
 **Issue:** contradictions are scarce (7%); target is roughly a third per label. From-memory is the only
 round that produced them. Changes for the next documents: more detail-trap questions (numbers, durations,
 who approves, exceptions) and an extra from-memory round with a smaller model, recorded in `generator`.
+
+### Document 2: fwo-annual-leave (Fair Work annual leave fact sheet, 1,013 words) — 2026-12-03
+22 questions (Claude), four generation rounds, web search off: ChatGPT with-excerpt (18 kept),
+forced-answer (7), from-memory (5), and **Llama 3.2 3B via Ollama, from memory (18)**. 48 rows.
+
+**Double annotation.** Excluding 1 row flagged before comparison (n=47): raw agreement **0.62**,
+Cohen's kappa **0.40** (doc 1: 0.83 / 0.67). The 18 disagreements fell into three patterns:
+1. Extra, unstated details: one annotator labelled them *contradicted*, the other *unsupported* (6).
+2. Same-topic claims with different reasons/factors: *supported* vs *unsupported* (5).
+3. Unpaid parental leave (q7): the excerpt only implies the answer; neither annotator labelled the
+   three claims consistently → all three flagged `unsure` and dropped.
+Plus 4 individual cases (written agreement for cashing out; leave in advance; "only" grounds for
+directing leave; r2-q15). All were resolved by discussion; the q7 rows were dropped. Patterns 1–2 and the "only" case became explicit
+decision rules in LABELLING_GUIDE (rule 0, rule 11).
+
+Final labels (n=44 after dropping 4 unsure): **20 supported, 17 unsupported, 7 contradicted**.
+
+| Generator | supported | unsupported | contradicted |
+|---|---|---|---|
+| chatgpt-with-excerpt | 17 | 0 | 0 |
+| chatgpt-forced-answer | 2 | 4 | 0 |
+| chatgpt-from-memory | 0 | 4 | 0 |
+| llama3.2-3b-from-memory | 1 | 9 | **7** |
+
+**Findings.** (1) Every contradiction came from the small local model; ChatGPT's errors were additions,
+not conflicts. Keep the Llama round for all remaining documents. (2) Agreement drops on small-model
+claims: they are harder to label, which is exactly what makes them useful test cases. (3) The kappa on the
+next documents, labelled with the clarified rules, will show whether the guide fixed the disagreement.
+
+**Running total (2 documents):** 73 examples — 38 supported, 26 unsupported, 9 contradicted.
 ## EXP-004 Calibration and selective prediction (gate G3) — 2026-12-02 — done
 **Hypothesis.** After fitting threshold + temperature on dev, abstaining on the least confident
 examples lowers test error, with a paired-bootstrap CI excluding zero.

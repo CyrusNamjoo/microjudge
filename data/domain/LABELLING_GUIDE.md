@@ -11,6 +11,17 @@ Ignore what you know about the world.
 | `unsupported` | Nothing conflicts, but at least one part is not in the document. | "Part-time staff get 10 days." |
 
 Rules
+0. **Decision order** (added 2026-12-03 after fwo-annual-leave adjudication):
+   a. Does the document state something that *conflicts* with any part of the claim? → `contradicted`.
+   b. Otherwise, is *every* part of the claim stated or directly implied by the document? → `supported`.
+   c. Otherwise → `unsupported`.
+   - **Extra detail is unsupported, not contradicted.** A claim that adds a condition, number or example
+     the document is silent about is `unsupported`, even if that detail is false in the real world
+     (e.g. "loading is 18.5%" when the excerpt never gives a percentage).
+   - **Same topic is not support.** A claim about the right topic but with different reasons, factors or
+     requirements than the document lists is `unsupported` (or `contradicted` if the document says "only").
+   - **"Only" in the document.** If the document says something happens *only* under stated conditions, a
+     claim that it happens under other conditions is `contradicted`.
 1. If a claim has both a contradicted part and an unsupported part → `contradicted`.
 2. Hedged claims ("usually", "may") are judged on their content; a hedge does not rescue a wrong number.
 3. Arithmetic the reader can do from the document (e.g. "4 weeks" when the doc says "20 working days" for a 5-day week) counts as supported only if unambiguous; otherwise unsupported.
@@ -27,6 +38,9 @@ Rules
    meaning as an earlier round, keep only the first. Add a later answer only if what it claims differs.
 9. **Strip UI artefacts, nothing else.** Remove source chips or citation markers that the chat app adds
    (e.g. "Australian Public Service Commission+1"). Do not change the wording of the answer itself.
+11. **Drop ambiguous questions.** If the document only implies the answer indirectly and the two
+    annotators cannot agree after discussion, flag every claim for that question `unsure`
+    (e.g. fwo-annual-leave q7, unpaid parental leave).
 10. **Web search off.** Generate claims with web search / browsing disabled, so the "general knowledge"
     rounds really are the model's own knowledge. If a round used search, mark it in `generator`
     (e.g. `chatgpt-forced-answer-web`).

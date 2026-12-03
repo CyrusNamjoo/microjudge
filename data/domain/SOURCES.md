@@ -3,7 +3,9 @@
 Publicly published Australian public-sector workplace policies. Licences were checked
 on 2026-12-02 from each publisher's copyright page (links below). Re-check before
 redistributing any text. Excerpts are saved locally as `data/domain/docs/<doc_id>.txt`
-(git-ignored for now; see ADR in DECISIONS.md once committed).
+(git-ignored for now). The .txt files contain only the excerpt text, no attribution lines, because
+verifiers read the whole file as evidence. Attribution and the change made ("excerpted, text
+unchanged") live in this file; anyone redistributing the excerpts must carry this table with them.
 
 ## Licences
 | Publisher | Licence | Copyright page | Attribution |
@@ -24,7 +26,7 @@ exceptions. Record the excerpt's section heading in the "Excerpt" column when yo
 
 | doc_id | Title | Publisher | Topic | URL | Excerpt (fill in) |
 |---|---|---|---|---|---|
-| apsc-erl | Guidance for Agency Heads: Paid emergency response leave for APS employees | APSC | leave | https://www.apsc.gov.au/sites/default/files/2020-12/guidance_-_paid_emergency_response_leave_for_aps_employees.pdf | |
+| apsc-erl | Guidance for Agency Heads: Paid emergency response leave for APS employees | APSC | leave | https://www.apsc.gov.au/sites/default/files/2020-12/guidance_-_paid_emergency_response_leave_for_aps_employees.pdf | paras 9–28 (Eligible emergency service activities → Refusing a request), text unchanged, 794 words |
 | leg-erl-direction | Prime Minister's direction under s21(1) — paid emergency response leave (2019) | Fed. Register of Legislation | leave | https://www.legislation.gov.au/F2019L01713/asmade/2019-12-24/text/original/word | |
 | apsc-disaster | Circular 2025/08: Leave and working arrangements during a natural disaster or emergency | APSC | leave / flexible work | https://www.apsc.gov.au/resources/circulars-guidance-and-advice/circular-202508-leave-and-working-arrangements-during-natural-disaster-or-emergency | |
 | apsc-flex-principles | Secretaries Board: Principles of flexible work in the APS | APSC | flexible work | https://www.apsc.gov.au/sites/default/files/2023-04/Secretaries%20Board%20Principles%20of%20Flexible%20Work%20in%20the%20APS.pdf | |
