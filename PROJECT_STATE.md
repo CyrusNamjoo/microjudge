@@ -3,10 +3,11 @@
 _Last updated: 2026-12-04 by Claude (Lead Engineer)._
 
 ## Current phase
-**Phase 0 — Feasibility spike, week 1.**
-Gates: **G1 met** (EXP-001) · **G3 met, modest effect** (EXP-004: escalating ~22% cuts error 20.5% → 15.6% for MiniCheck-FT5) ·
-**G2 not met on interim domain evaluation** (EXP-005, 4 documents, n=158: (a) baselines score *higher* on the domain set than on LLM-AggreFact, best macro 0.821 vs 0.769; (b) MiniCheck-FT5 subtype AUROC 0.651 [0.510, 0.791] excludes 0.5, in the direction "contradictions look more supported"; RAGTruth EXP-002 showed no separation) → decision rule points to **PIVOT**; owner decision pending (RQ-009) · **G4 open** (CPU latency).
-Plan: [docs/spike_plan.md](docs/spike_plan.md).
+**Phase 0 closing (spike week 2). Decision made: ADR-011** — no custom training; ternary verdict to be tested with an
+existing NLI model; MiniCheck-DeBERTa as provisional binary verifier; domain labelling stopped at 158 examples.
+Gates: **G1 met** (EXP-001) · **G3 met, modest** (EXP-004) · **G2**: RAGTruth shows no subtype separation (EXP-002);
+domain set v0 cannot decide G2(a) because labels are predictable from the generator (EXP-005/006) · **G4 open** (EXP-007).
+Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 
 ## Completed
 - Competitive landscape verified with dated sources → [docs/competitive_landscape.md](docs/competitive_landscape.md).
@@ -47,9 +48,11 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 6 | ~~Dev runs + calibration → G3~~ (met; EXP-004) | Owner/Claude |
 | 7 | ~~RAGTruth runs → G2(b)~~ (provisionally met; EXP-002) | Owner/Claude |
 | 7b | Blind audit of 30 RAGTruth labels (`python -m microjudge.data.ragtruth_audit sample ...`, then `score`) | Owner labels, Claude analyses |
-| 8a | ~~Interim domain evaluation~~ (done; EXP-005 → PIVOT indicated, MiniCheck-DeBERTa strongest on domain) | Owner/Claude |
-| 8b | **Owner decision: GO / PIVOT** after reading EXP-005 (RQ-009) | Owner |
-| 8 | Domain set: 13 licence-checked documents listed in `data/domain/SOURCES.md` (Claude, done). Owner: save excerpts to `data/domain/docs/`, generate claims, label in `labels.csv`, build with `python -m microjudge.data.build_domain` | Owner |
+| 8a | ~~Interim domain evaluation~~ (EXP-005) and ~~bias diagnostics~~ (EXP-006) | Owner/Claude |
+| 8b | ~~GO/PIVOT decision~~ → ADR-011 (owner delegated) | Claude |
+| 9 | Ternary NLI baseline: wrapper (Claude), Kaggle run on RAGTruth + domain (owner, ~20 min) | Claude/Owner |
+| 10 | CPU latency benchmark, EXP-007 (Claude script, owner runs) | Claude/Owner |
+| 7b | RAGTruth 30-item audit (owner, ~45 min) — only if the NLI baseline result depends on the mapping | Owner |
 
 ## Pending owner decisions
 - Repository licence (none chosen yet; MIT is the common default for portfolio projects).

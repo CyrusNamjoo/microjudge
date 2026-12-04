@@ -189,8 +189,8 @@ The RAGTruth loader worked on first contact with the real files.
 | LettuceDetect | 0.763 [0.729, 0.794] | 0.792 | 0.804 | 0.805 | 0.679 | 0.493 [0.428, 0.558] |
 
 **Conclusions.**
-1. **G2(b) criterion met (provisionally):** every verifier's subtype AUROC CI contains 0.5. Binary scores carry
-   no detectable information about *why* a response is not supported. HHEM's lower bound (0.497) is the closest
+1. **G2(b) criterion met (provisionally):** every verifier's subtype AUROC CI contains 0.5. We found no evidence
+   that binary scores separate the subtypes; a CI containing 0.5 does not prove chance-level performance (RQ-009). HHEM's lower bound (0.497) is the closest
    to showing a weak signal.
 2. Expected, since none was built for this; it shows the gap exists, **not** that the distinction is learnable
    (Phase 1 question).
@@ -364,4 +364,31 @@ Llama) while staying ≥0.95 on with-excerpt claims; MiniCheck-DeBERTa stays ≥
 **Caveats.** 4 documents, 23 contradictions, threshold 0.5. Macro over 4 documents is not directly comparable to
 macro over 11 LLM-AggreFact sources (unpaired; CIs overlap). One annotator is an LLM (ADR-013).
 
-## EXP-006 CPU latency — planned
+## EXP-006 Domain set v0 bias diagnostics (RQ-009) — 2026-12-04 — done
+**Question.** Are domain labels predictable from how claims were generated, and does the EXP-005
+"contradictions slip through" pattern survive when the generator is held fixed?
+**Method.** Leave-one-document-out logistic regression on (i) generator one-hot only, (ii) claim text only
+(TF-IDF 1–2-grams, no document). Within-generator miss rates from the EXP-005 predictions. CPU, no new labels.
+
+| Probe | Task | Score |
+|---|---|---|
+| Generator only | supported vs not (BAcc) | **0.920** |
+| Claim text only | supported vs not (BAcc) | 0.649 |
+| Generator only (is-Llama) | contradicted vs unsupported (AUROC) | 0.735 |
+| Claim text only | contradicted vs unsupported (AUROC) | 0.561 |
+
+All 63 `chatgpt-with-excerpt` claims are supported; 20 of 23 contradictions come from Llama.
+
+Within Llama claims only (contradicted missed vs unsupported missed): MC-FT5 5/20 vs 5/24, MC-DeBERTa 3/20 vs 0/24,
+HHEM 10/20 vs 9/24, Lettuce 12/20 vs 15/24.
+
+**Conclusions.**
+1. **Domain set v0 is confounded by construction:** the generator alone predicts the binary label almost
+   perfectly. Baselines score high partly because "supported" claims were written with the excerpt in view and
+   stay close to its wording. EXP-005's G2(a) comparison is therefore **not valid evidence** either way.
+2. **The "contradictions slip through" pattern is mostly a generator effect.** Holding the generator fixed, the
+   gap shrinks to near zero for three of four models. The hypothesis is dropped (reviewer's concern confirmed).
+3. Domain set v0 is kept as a sanity and demo set with this limitation stated. It is not used for model
+   selection claims. See ADR-011.
+
+## EXP-007 CPU latency — planned

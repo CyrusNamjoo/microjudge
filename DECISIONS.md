@@ -98,3 +98,26 @@ resolved by discussion and the final label is recorded with both initial labels 
 Rows flagged `unsure` stay out of the set. Disagreement patterns are turned into explicit rules in
 LABELLING_GUIDE.md.
 **Disclosure.** Because one annotator is an LLM, any public description of the dataset must say so.
+
+## ADR-011 Spike decision: no custom training; ternary from an existing NLI model — Accepted (2026-12-04)
+Decided by the lead engineer (owner delegated the call; review RQ-009 considered).
+**Evidence.** G1 met (EXP-001). G3 met, modest (EXP-004). RAGTruth: no binary verifier separates contradicted
+from unsupported (EXP-002), so a ternary output is a real gap in the binary tools. Domain set v0 cannot settle
+G2(a): its labels are predictable from the generator (EXP-006), and labelling 8 more documents the same way
+would cost the owner ~10 hours without fixing that.
+**Decision.**
+1. No custom model training. Fine-tuning has not been shown to be needed, and an unjustified fine-tune is weaker
+   portfolio evidence than a well-evaluated system.
+2. Test the reviewer's third option: a pretrained 3-class NLI model
+   (`MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`, MIT) for the ternary verdict, evaluated on
+   RAGTruth (subtype AUROC, macro-F1) and on the domain set. If it separates the subtypes, MicroJudge ships
+   ternary verdicts from it; if not, ternary is documented as an open gap and the product is binary.
+3. Binary verifier: MiniCheck-DeBERTa-v3-L provisionally (best domain calibration/AURC, faster than MC-FT5);
+   confirmed after the CPU benchmark (EXP-007).
+4. Domain labelling stops at 4 documents (158 examples). The set is kept for sanity checks, the demo and
+   qualitative error analysis, with its construction bias stated. Main quantitative claims rest on
+   LLM-AggreFact and RAGTruth.
+5. Remaining work optimises for a finished, demonstrable system: calibration + abstention + escalation, local
+   API, Docker, CI, report.
+**Consequences.** Spike closes in week 2. Roadmap compressed (ROADMAP.md). Owner time goes to running Kaggle
+cells and understanding the system, not labelling.
