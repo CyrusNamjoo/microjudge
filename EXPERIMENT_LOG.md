@@ -442,3 +442,29 @@ Confusion (gold rows S/U/C → predicted S/U/C): domain [[65,2,8],[50,8,2],[15,3
    gap in existing tools, with EXP-002/006/008 as evidence.
 **Not tried (deliberately):** sentence-level decomposition of multi-sentence responses (SummaC-style). It might
 help RAGTruth but cannot explain the failure on single-sentence domain claims, so it is not worth the time.
+
+## EXP-009 Cascade validation (ADR-014) — 2026-12-04 — done
+**Config.** HHEM-2.1-Open (stage 1) and MiniCheck-DeBERTa-v3-L (stage 2) on LLM-AggreFact dev and test (100 per source,
+seed 0), RAGTruth test (300 per task, seed 0), and the EXP-005 domain predictions. T4. Fitted on LLM-AggreFact dev only
+(`python -m microjudge.eval.cascade`): temperatures T1 = 1.56, T2 = 2.41; thresholds t1 = 0.54, t2 = 0.46; band m = 0.24
+(stage-2 rate cap 0.30; dev rate 0.28, dev macro BAcc 0.757). Raw: `results/curated/cascade/`.
+Reproducibility check: HHEM test macro BAcc 0.717 and ECE 0.094, identical to EXP-001b.
+
+Macro BAcc [95% CI], dev-fitted thresholds and band:
+
+| Test set | HHEM alone | MiniCheck-DeBERTa alone | Cascade | Stage-2 rate | Expected CPU s/request | Cascade − HHEM [95% CI] | Cascade − MiniCheck [95% CI] |
+|---|---|---|---|---|---|---|---|
+| LLM-AggreFact (n=1100) | 0.724 [0.689, 0.763] | 0.749 [0.714, 0.782] | 0.751 [0.713, 0.785] | 0.29 | 7.3 | +0.027 [−0.006, +0.056] | +0.001 [−0.026, +0.026] |
+| RAGTruth (n=900) | 0.649 [0.613, 0.682] | 0.616 [0.582, 0.647] | 0.668 [0.633, 0.700] | **0.52** | 10.2 | +0.019 [−0.022, +0.059] | **+0.052 [+0.026, +0.079]** |
+| Domain v0 (n=158) | 0.822 [0.766, 0.880] | 0.815 [0.753, 0.873] | 0.837 [0.778, 0.897] | 0.29 | 7.3 | +0.015 [−0.045, +0.066] | +0.021 [−0.017, +0.063] |
+
+**Conclusions.**
+1. **Ship rule (fixed before the run): not met.** The gain over HHEM alone on LLM-AggreFact test has a CI lower bound of
+   −0.006. **HHEM-2.1-Open ships as the default verifier.**
+2. The cascade is never worse than either model and is better than MiniCheck-DeBERTa alone on RAGTruth with a CI
+   excluding zero. It matches MiniCheck's accuracy on LLM-AggreFact at ~55% of its CPU cost. It ships as the optional
+   **accurate mode** (replacing "MiniCheck-DeBERTa alone" in ADR-014's fallback).
+3. Gains over HHEM point the same way on all three sets (+0.015 to +0.027) but none is significant. Not claimed.
+4. **The band does not transfer:** fitted for a 28% stage-2 rate on LLM-AggreFact, it sends 52% of RAGTruth to stage 2
+   (HHEM is less confident there), nearly doubling cost. Production lesson: the escalation rate must be monitored per
+   deployment and the band re-fitted on in-domain data. This goes into the serving design and the README.

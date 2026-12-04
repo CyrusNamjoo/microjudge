@@ -1,0 +1,32 @@
+{
+  "run_name": "20261204T093228Z_hhem-2.1-open_ragtruth-test-sps300",
+  "timestamp_utc": "2026-12-04T09:34:08.773212+00:00",
+  "config": {
+    "verifier": "hhem-2.1-open",
+    "dataset": "ragtruth",
+    "split": "test",
+    "path": "/kaggle/working/RAGTruth/dataset/response.jsonl",
+    "source_info": "/kaggle/working/RAGTruth/dataset/source_info.jsonl",
+    "limit": null,
+    "sample_per_source": 300,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/casc"
+  },
+  "verifier": {
+    "name": "hhem-2.1-open",
+    "hf_id": "vectara/hallucination_evaluation_model",
+    "revision": "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+    "device": "cuda",
+    "batch_size": 1,
+    "n_chunked": 0,
+    "max_words_before_chunking": 2000,
+    "chunking": "400 words, 50 overlap, max over chunks"
+  },
+  "n_examples": 900,
+  "wall_seconds": 99.36905871099998,
+  "seconds_per_example": 0.11041006523444442,
+  "git_sha": "d84750f2a16790ef83cce26b7ece219d0206de8c",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

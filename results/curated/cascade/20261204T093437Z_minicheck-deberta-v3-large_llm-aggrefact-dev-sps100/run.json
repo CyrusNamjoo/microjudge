@@ -1,0 +1,27 @@
+{
+  "run_name": "20261204T093437Z_minicheck-deberta-v3-large_llm-aggrefact-dev-sps100",
+  "timestamp_utc": "2026-12-04T09:41:23.412869+00:00",
+  "config": {
+    "verifier": "minicheck-deberta-v3-large",
+    "dataset": "llm-aggrefact",
+    "split": "dev",
+    "path": null,
+    "source_info": null,
+    "limit": null,
+    "sample_per_source": 100,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/casc"
+  },
+  "verifier": {
+    "name": "minicheck-deberta-v3-large",
+    "package": "minicheck",
+    "model_name": "deberta-v3-large"
+  },
+  "n_examples": 1100,
+  "wall_seconds": 404.87869798300017,
+  "seconds_per_example": 0.3680715436209092,
+  "git_sha": "d84750f2a16790ef83cce26b7ece219d0206de8c",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

@@ -135,4 +135,7 @@ G3 machinery).
 on LLM-AggreFact test, RAGTruth and domain v0. The cascade ships if its macro BAcc on LLM-AggreFact test is not
 worse than HHEM alone (paired bootstrap CI lower bound ≥ 0) at ≤ 30% stage-2 rate; otherwise HHEM ships alone and
 MiniCheck-DeBERTa is offered as an optional slower mode.
-
+**Outcome (2026-12-04, EXP-009).** Ship rule not met (cascade − HHEM on LLM-AggreFact test +0.027 [−0.006, +0.056]).
+Default verifier: **HHEM-2.1-Open** with dev-fitted temperature 1.56 and threshold 0.54. Optional accurate mode: the cascade
+(band 0.24), not MiniCheck alone, because it matches or beats MiniCheck at lower cost (EXP-009). Escalation rate is
+monitored because the band shifts across domains.

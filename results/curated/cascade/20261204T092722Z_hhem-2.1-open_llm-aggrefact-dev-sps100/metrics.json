@@ -1,0 +1,46 @@
+{
+  "n": 1100,
+  "positive_rate": 0.63,
+  "threshold": 0.5,
+  "balanced_accuracy": {
+    "point": 0.7943137943137943,
+    "lo": 0.7696245860495424,
+    "hi": 0.8198908968568538,
+    "n": 1100
+  },
+  "unsupported_detection": {
+    "precision": 0.7372262773722628,
+    "recall": 0.7444717444717445,
+    "f1": 0.7408312958435208,
+    "support": 407
+  },
+  "supported": {
+    "precision": 0.8490566037735849,
+    "recall": 0.8441558441558441,
+    "f1": 0.8465991316931982,
+    "support": 693
+  },
+  "brier": 0.14344269865560766,
+  "ece": 0.07788349763574925,
+  "aurc": 0.0934691468864771,
+  "per_source_balanced_accuracy": {
+    "llm-aggrefact/AggreFact-CNN": 0.6669435215946844,
+    "llm-aggrefact/AggreFact-XSum": 0.7174622603019176,
+    "llm-aggrefact/ClaimVerify": 0.6779990286546868,
+    "llm-aggrefact/ExpertQA": 0.5723684210526316,
+    "llm-aggrefact/FactCheck-GPT": 0.7818428184281843,
+    "llm-aggrefact/Lfqa": 0.8735144312393888,
+    "llm-aggrefact/RAGTruth": 0.7695035460992907,
+    "llm-aggrefact/Reveal": 0.861904761904762,
+    "llm-aggrefact/TofuEval-MediaS": 0.6847922192749779,
+    "llm-aggrefact/TofuEval-MeetB": 0.8575478384124734,
+    "llm-aggrefact/Wice": 0.711546307629539,
+    "_macro": 0.7432204685993213
+  },
+  "macro_balanced_accuracy": {
+    "point": 0.7432204685993213,
+    "lo": 0.7082345083411824,
+    "hi": 0.7783473200406548,
+    "n_groups": 11
+  }
+}
