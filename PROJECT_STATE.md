@@ -55,7 +55,7 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 11 | ~~Cascade validation~~ (done, EXP-009: HHEM default, cascade optional) | Claude/Owner |
 | 12 | ~~Abstention/escalation policy~~ (done, EXP-010; `configs/policy.json`) | Claude |
 | 13 | ~~Service core, FastAPI API, Dockerfile~~ (done; 64 tests) | Claude |
-| 14 | Owner smoke test: run the API locally or with Docker and send one request (~20 min) | Owner |
+| 14 | ~~API smoke test with real HHEM~~ (done 2026-12-04, Kaggle CPU: 3/3 correct verdicts — supported / wrong number not_supported / unstated payout not_supported; 0.1–0.3 s on one-sentence documents) | Owner |
 | 15 | README rewrite with results and limits, demo, interview notes | Claude |
 | 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
