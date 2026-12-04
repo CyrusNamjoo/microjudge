@@ -1,0 +1,25 @@
+{
+  "run_name": "20261204T052446Z_constant-supported_jsonl-test",
+  "timestamp_utc": "2026-12-04T05:24:46.935730+00:00",
+  "config": {
+    "verifier": "constant-supported",
+    "dataset": "jsonl",
+    "split": "test",
+    "path": "/kaggle/input/datasets/sirousnamjoo/microjudge-domain/domain_v0.jsonl",
+    "source_info": null,
+    "limit": null,
+    "sample_per_source": null,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/domain"
+  },
+  "verifier": {
+    "name": "constant-1.0"
+  },
+  "n_examples": 158,
+  "wall_seconds": 0.0002046390000032261,
+  "seconds_per_example": 1.2951835443242158e-06,
+  "git_sha": "b7f19d7ce80ada17a4d06e6210fd72b5b301ddd3",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

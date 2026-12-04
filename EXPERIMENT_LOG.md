@@ -312,4 +312,56 @@ HHEM 0.743 [0.708, 0.778] · LettuceDetect 0.703 [0.670, 0.732].
    No single baseline clearly dominates; MiniCheck-FT5 is the most consistent and the default reference.
 **Caveats.** One operating point (80% dev coverage) shown; full risk–coverage curves not yet plotted.
 Standard subset only (100 per source).
-## EXP-005 CPU latency — planned
+## EXP-005 Baselines on domain set v0, interim (4 documents; gate G2) — 2026-12-04 — done (interim)
+**Hypotheses (spike_plan G2).** (a) The best baseline's balanced accuracy on the domain set is lower than on
+LLM-AggreFact. (b) Among not-supported domain examples, no baseline separates contradicted from unsupported
+(subtype AUROC CI includes 0.5).
+**Config.** `data/domain/domain_v0.jsonl` (n=158 from 4 documents: 75 S / 60 U / 23 C; `unsure` rows excluded),
+uploaded to Kaggle as a private dataset; T4; threshold 0.5, no tuning. Documents ≤1,013 words, so no HHEM
+chunking. Runs `20261204T0524–0530Z_*_jsonl-test`; outputs in `results/curated/domain-v0-interim/`.
+
+| Verifier | Macro BAcc over 4 docs [95% CI] | Pooled BAcc [95% CI] | ECE | AURC | Subtype AUROC [95% CI] (n=83) | Δ pooled vs MC-FT5 [95% CI] |
+|---|---|---|---|---|---|---|
+| MiniCheck-Flan-T5-L | **0.821** [0.758, 0.877] | 0.823 [0.760, 0.881] | 0.087 | 0.068 | 0.651 [0.510, 0.791] | ref |
+| MiniCheck-DeBERTa-v3-L | 0.804 [0.741, 0.861] | **0.827** [0.762, 0.886] | **0.075** | **0.057** | 0.504 [0.362, 0.643] | +0.004 [−0.070, +0.081] |
+| HHEM-2.1-Open | 0.810 [0.754, 0.872] | 0.805 [0.750, 0.861] | 0.160 | 0.084 | 0.578 [0.422, 0.730] | −0.018 [−0.088, +0.052] |
+| LettuceDetect-base | 0.685 [0.627, 0.745] | 0.697 [0.640, 0.753] | 0.315 | 0.286 | 0.536 [0.408, 0.666] | −0.126 [−0.203, −0.056] |
+| constant-supported | 0.500 | 0.500 | 0.525 | 0.368 | 0.5 | −0.323 |
+
+Per document (BAcc): MC-FT5 apsc-erl 0.826, fwo-annual-leave 0.854, fwo-termination 0.654, vic-flex-specific 0.951;
+MC-DeBERTa 0.717 / 0.912 / 0.767 / 0.819; HHEM 0.836 / 0.812 / 0.752 / 0.841; Lettuce 0.636 / 0.688 / 0.667 / 0.750.
+
+Share of not-supported claims passed as supported (missed), by subtype:
+
+| Verifier | contradicted missed | unsupported missed | Δ [95% CI] |
+|---|---|---|---|
+| MC-FT5 | 7/23 (0.30) | 8/60 (0.13) | +0.17 [−0.02, +0.38] |
+| MC-DeBERTa | 4/23 (0.17) | 7/60 (0.12) | +0.06 [−0.11, +0.24] |
+| HHEM | 11/23 (0.48) | 18/60 (0.30) | +0.18 [−0.06, +0.41] |
+| LettuceDetect | 15/23 (0.65) | 32/60 (0.53) | +0.12 [−0.10, +0.35] |
+
+Accuracy by `difficulty`: easy (n=128) 0.77–0.86 for all models; hard (n=30) MC-FT5 0.67, MC-DeBERTa 0.80,
+HHEM 0.63, Lettuce 0.33. By generator, HHEM and Lettuce fall to 0.41–0.62 on from-memory claims (ChatGPT and
+Llama) while staying ≥0.95 on with-excerpt claims; MiniCheck-DeBERTa stays ≥0.71 on every generator.
+
+**Conclusions (interim).**
+1. **G2(a) not met.** Baselines score *higher* on the domain set than on LLM-AggreFact (best macro 0.821 vs
+   0.769). Likely reasons: short documents (≤1k words), one-sentence claims, and a high share of claims written
+   with the excerpt in view. Adding the remaining 8 documents is very unlikely to reverse this.
+2. **G2(b) not met under the strict rule, but in an unexpected direction.** MiniCheck-FT5's subtype AUROC CI
+   excludes 0.5 (lower bound 0.510): contradicted claims get *higher* P(supported) than unsupported ones. The
+   other three include 0.5. Across all four models contradictions slip through more often than unsupported
+   claims (+0.06 to +0.18), but every per-model CI includes zero (only 23 contradictions). So the binary scores
+   do not help label *why* a claim fails, and if anything the most harmful errors are the ones missed most.
+   This was not a pre-registered hypothesis; it needs a new test on more contradictions before any claim is made.
+3. By the spike decision rule (G1 met, G2 not met), the interim outcome points to **PIVOT** (no training; build
+   calibration + abstention + escalation around the best existing verifier). Owner decision pending (RQ-009).
+4. Model choice for a PIVOT: MiniCheck-DeBERTa is the strongest on this domain (best pooled BAcc, ECE, AURC,
+   most even across generators and difficulty) and 27% faster than MC-FT5 on T4. MC-FT5 led on LLM-AggreFact.
+5. LettuceDetect is far behind here (it lets 53% of unsupported claims through), consistent with RQ-007: its
+   RAGTruth lead does not transfer.
+
+**Caveats.** 4 documents, 23 contradictions, threshold 0.5. Macro over 4 documents is not directly comparable to
+macro over 11 LLM-AggreFact sources (unpaired; CIs overlap). One annotator is an LLM (ADR-013).
+
+## EXP-006 CPU latency — planned

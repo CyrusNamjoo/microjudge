@@ -14,6 +14,7 @@ here; nothing is assumed approved.
 | RQ-007 | Fairness of LettuceDetect comparison | It is trained on RAGTruth train and evaluated on LLM-AggreFact's RAGTruth subset; inputs >8,192 tokens are truncated by the library. How should results be reported? | EXPERIMENT_LOG EXP-001b | pending |
 | RQ-008 | HHEM long-input fallback | Is max-over-chunks fair to HHEM, or should results exclude chunked examples / report both? | `verifiers/hhem.py`, ADR-010 | pending |
 | RQ-006 | Bootstrap implementation | Correctness of CI and paired-difference code; resamples with one class are skipped — acceptable? | `eval/metrics.py`, `tests/test_metrics.py` | pending |
+| RQ-009 | Interim G2 outcome (EXP-005) and the GO/PIVOT call | G2(a) clearly fails. G2(b) fails only because MiniCheck-FT5 scores contradictions *higher* than unsupported claims (AUROC lower bound 0.510). Should a "wrong-direction" separation count against the product gap? Is "contradictions are missed more often" (not pre-registered, CIs include 0) worth a pre-registered follow-up? | EXPERIMENT_LOG EXP-005, `docs/spike_plan.md` | pending |
 
 ## Recorded reviews
 _None yet._

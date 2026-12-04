@@ -1,11 +1,11 @@
 # Project state
 
-_Last updated: 2026-12-02 by Claude (Lead Engineer)._
+_Last updated: 2026-12-04 by Claude (Lead Engineer)._
 
 ## Current phase
 **Phase 0 — Feasibility spike, week 1.**
 Gates: **G1 met** (EXP-001) · **G3 met, modest effect** (EXP-004: escalating ~22% cuts error 20.5% → 15.6% for MiniCheck-FT5) ·
-**G2(b) provisionally met** (EXP-002: no verifier separates contradicted from unsupported; AUROC CIs include 0.5; mapping audit pending) · **G2(a) in progress** (domain set: 4/12 documents labelled, 158 examples — 75 S / 60 U / 23 C; all 12 excerpts ready; double-annotated, κ 0.67 / 0.40 / 0.63 / 0.83) · **G4 open** (CPU latency).
+**G2 not met on interim domain evaluation** (EXP-005, 4 documents, n=158: (a) baselines score *higher* on the domain set than on LLM-AggreFact, best macro 0.821 vs 0.769; (b) MiniCheck-FT5 subtype AUROC 0.651 [0.510, 0.791] excludes 0.5, in the direction "contradictions look more supported"; RAGTruth EXP-002 showed no separation) → decision rule points to **PIVOT**; owner decision pending (RQ-009) · **G4 open** (CPU latency).
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
@@ -47,6 +47,8 @@ Plan: [docs/spike_plan.md](docs/spike_plan.md).
 | 6 | ~~Dev runs + calibration → G3~~ (met; EXP-004) | Owner/Claude |
 | 7 | ~~RAGTruth runs → G2(b)~~ (provisionally met; EXP-002) | Owner/Claude |
 | 7b | Blind audit of 30 RAGTruth labels (`python -m microjudge.data.ragtruth_audit sample ...`, then `score`) | Owner labels, Claude analyses |
+| 8a | ~~Interim domain evaluation~~ (done; EXP-005 → PIVOT indicated, MiniCheck-DeBERTa strongest on domain) | Owner/Claude |
+| 8b | **Owner decision: GO / PIVOT** after reading EXP-005 (RQ-009) | Owner |
 | 8 | Domain set: 13 licence-checked documents listed in `data/domain/SOURCES.md` (Claude, done). Owner: save excerpts to `data/domain/docs/`, generate claims, label in `labels.csv`, build with `python -m microjudge.data.build_domain` | Owner |
 
 ## Pending owner decisions

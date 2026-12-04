@@ -1,0 +1,32 @@
+{
+  "run_name": "20261204T052922Z_hhem-2.1-open_jsonl-test",
+  "timestamp_utc": "2026-12-04T05:29:44.883404+00:00",
+  "config": {
+    "verifier": "hhem-2.1-open",
+    "dataset": "jsonl",
+    "split": "test",
+    "path": "/kaggle/input/datasets/sirousnamjoo/microjudge-domain/domain_v0.jsonl",
+    "source_info": null,
+    "limit": null,
+    "sample_per_source": null,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/domain"
+  },
+  "verifier": {
+    "name": "hhem-2.1-open",
+    "hf_id": "vectara/hallucination_evaluation_model",
+    "revision": "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+    "device": "cuda",
+    "batch_size": 1,
+    "n_chunked": 0,
+    "max_words_before_chunking": 2000,
+    "chunking": "400 words, 50 overlap, max over chunks"
+  },
+  "n_examples": 158,
+  "wall_seconds": 21.608216412000047,
+  "seconds_per_example": 0.1367608633670889,
+  "git_sha": "b7f19d7ce80ada17a4d06e6210fd72b5b301ddd3",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

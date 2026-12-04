@@ -1,0 +1,46 @@
+{
+  "n": 158,
+  "positive_rate": 0.47468354430379744,
+  "threshold": 0.5,
+  "balanced_accuracy": {
+    "point": 0.8229718875502008,
+    "lo": 0.7599775265109567,
+    "hi": 0.8807795533020956,
+    "n": 158
+  },
+  "unsupported_detection": {
+    "precision": 0.8395061728395061,
+    "recall": 0.8192771084337349,
+    "f1": 0.8292682926829269,
+    "support": 83
+  },
+  "supported": {
+    "precision": 0.8051948051948052,
+    "recall": 0.8266666666666667,
+    "f1": 0.8157894736842106,
+    "support": 75
+  },
+  "brier": 0.13252481650828254,
+  "ece": 0.08740883873763813,
+  "aurc": 0.06784574919390633,
+  "per_source_balanced_accuracy": {
+    "domain/apsc-erl": 0.8257575757575758,
+    "domain/fwo-annual-leave": 0.8541666666666667,
+    "domain/fwo-termination": 0.6538461538461539,
+    "domain/vic-flex-specific": 0.950956937799043,
+    "_macro": 0.8211818335173598
+  },
+  "macro_balanced_accuracy": {
+    "point": 0.8211818335173598,
+    "lo": 0.7584579525257736,
+    "hi": 0.8769668498712616,
+    "n_groups": 4
+  },
+  "subtype_separation_auroc": {
+    "point": 0.6514492753623189,
+    "lo": 0.5099665045229561,
+    "hi": 0.7912797619047619,
+    "n": 83,
+    "direction_free": 0.6514492753623189
+  }
+}

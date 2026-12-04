@@ -1,0 +1,27 @@
+{
+  "run_name": "20261204T052557Z_minicheck-flan-t5-large_jsonl-test",
+  "timestamp_utc": "2026-12-04T05:27:27.390911+00:00",
+  "config": {
+    "verifier": "minicheck-flan-t5-large",
+    "dataset": "jsonl",
+    "split": "test",
+    "path": "/kaggle/input/datasets/sirousnamjoo/microjudge-domain/domain_v0.jsonl",
+    "source_info": null,
+    "limit": null,
+    "sample_per_source": null,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/domain"
+  },
+  "verifier": {
+    "name": "minicheck-flan-t5-large",
+    "package": "minicheck",
+    "model_name": "flan-t5-large"
+  },
+  "n_examples": 158,
+  "wall_seconds": 89.272610923,
+  "seconds_per_example": 0.5650165248291139,
+  "git_sha": "b7f19d7ce80ada17a4d06e6210fd72b5b301ddd3",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

@@ -1,0 +1,27 @@
+{
+  "run_name": "20261204T053002Z_lettucedetect-base_jsonl-test",
+  "timestamp_utc": "2026-12-04T05:30:27.046376+00:00",
+  "config": {
+    "verifier": "lettucedetect-base",
+    "dataset": "jsonl",
+    "split": "test",
+    "path": "/kaggle/input/datasets/sirousnamjoo/microjudge-domain/domain_v0.jsonl",
+    "source_info": null,
+    "limit": null,
+    "sample_per_source": null,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/domain"
+  },
+  "verifier": {
+    "name": "lettucedetect:lettucedect-base-modernbert-en-v1",
+    "model_path": "KRLabsOrg/lettucedect-base-modernbert-en-v1",
+    "aggregation": "1-max_span_conf"
+  },
+  "n_examples": 158,
+  "wall_seconds": 24.25168321400008,
+  "seconds_per_example": 0.15349166591139293,
+  "git_sha": "b7f19d7ce80ada17a4d06e6210fd72b5b301ddd3",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}
