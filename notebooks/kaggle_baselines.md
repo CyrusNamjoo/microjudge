@@ -101,3 +101,16 @@ Then download the `results/` folder (Output tab) and share it, or commit the
 If a cell fails, copy the full traceback into the chat; field-name and API
 mismatches are expected on the first run (see PROJECT_STATE.md → blockers).
 To pull code fixes into a running notebook: `!git pull` inside `microjudge/`.
+
+## Ternary NLI baseline (ADR-011, EXP-008)
+Needs: Cell 0, GPU T4, internet on, the private dataset `microjudge-domain` attached.
+```bash
+%%bash
+cd /kaggle/working/microjudge
+D=$(find /kaggle/input -name domain_v0.jsonl | head -1)
+R=/kaggle/working/RAGTruth/dataset
+python -m microjudge.eval.run --verifier nli-deberta-v3-large --dataset jsonl --path "$D" --out results/nli
+python -m microjudge.eval.run --verifier nli-deberta-v3-large --dataset ragtruth --split test \
+  --path $R/response.jsonl --source-info $R/source_info.jsonl --sample-per-source 300 --seed 0 --out results/nli
+cd results && zip -qr /kaggle/working/nli_results.zip nli && ls -la /kaggle/working/nli_results.zip
+```

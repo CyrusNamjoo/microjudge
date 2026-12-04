@@ -30,7 +30,7 @@ from typing import Sequence
 
 import numpy as np
 
-from microjudge.eval.metrics import macro_bootstrap_ci, per_group, subtype_separation, summarize
+from microjudge.eval.metrics import macro_bootstrap_ci, per_group, subtype_separation, summarize, ternary_report
 from microjudge.schema import Example, Label, load_examples, write_jsonl
 from microjudge.verifiers import available, get_verifier
 from microjudge.verifiers.base import Verifier, check_scores
@@ -97,14 +97,24 @@ def evaluate(
     labels = [e.label for e in examples]
     if Label.CONTRADICTED in labels and Label.UNSUPPORTED in labels:
         metrics["subtype_separation_auroc"] = subtype_separation(labels, p)
+    tern = None
+    if hasattr(verifier, "predict_ternary"):
+        tern = np.asarray(verifier.predict_ternary(examples), dtype=float)
+        if all(lab in (Label.SUPPORTED, Label.UNSUPPORTED, Label.CONTRADICTED) for lab in labels):
+            metrics["ternary"] = ternary_report(labels, tern)
+        if Label.CONTRADICTED in labels and Label.UNSUPPORTED in labels:
+            # among not-supported: does P(contra) relative to P(unsup) rank contradictions first?
+            share = tern[:, 2] / np.clip(tern[:, 1] + tern[:, 2], 1e-12, None)
+            metrics["subtype_separation_auroc_pcontra"] = subtype_separation(labels, share)
 
     run_dir = out_dir / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
     write_jsonl(
         run_dir / "predictions.jsonl",
         (
-            {"id": e.id, "source": e.source, "label": e.label.value, "binary_label": e.binary_label, "p_supported": float(s)}
-            for e, s in zip(examples, p)
+            {"id": e.id, "source": e.source, "label": e.label.value, "binary_label": e.binary_label, "p_supported": float(s),
+             **({"p_unsupported": float(tern[i, 1]), "p_contradicted": float(tern[i, 2])} if tern is not None else {})}
+            for i, (e, s) in enumerate(zip(examples, p))
         ),
     )
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
@@ -158,6 +168,14 @@ def main(argv: list[str] | None = None) -> int:
         for k, v in res["metrics"]["per_source_balanced_accuracy"].items():
             if k != "_macro":
                 print(f"  {k}: {v:.3f}")
+    m = res["metrics"]
+    for key in ("subtype_separation_auroc", "subtype_separation_auroc_pcontra"):
+        if key in m:
+            print(f"{key}: {m[key]['point']:.3f} [{m[key]['lo']:.3f}, {m[key]['hi']:.3f}]")
+    if "ternary" in m:
+        t = m["ternary"]
+        print(f"ternary acc {t['accuracy']:.3f}, macro-F1 {t['macro_f1']['point']:.3f} "
+              f"[{t['macro_f1']['lo']:.3f}, {t['macro_f1']['hi']:.3f}]; confusion (gold rows S/U/C): {t['confusion']['matrix']}")
     return 0
 
 

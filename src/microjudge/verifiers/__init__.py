@@ -71,3 +71,10 @@ def _lettuce() -> Verifier:
     from microjudge.verifiers.lettucedetect import LettuceDetectVerifier
 
     return LettuceDetectVerifier("KRLabsOrg/lettucedect-base-modernbert-en-v1")
+
+
+@register("nli-deberta-v3-large")
+def _nli() -> Verifier:
+    from microjudge.verifiers.nli import NLIVerifier
+
+    return NLIVerifier()

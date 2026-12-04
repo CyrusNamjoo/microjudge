@@ -257,3 +257,46 @@ def macro_bootstrap_ci(
             stats.append(m)
     lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])
     return {"point": point, "lo": float(lo), "hi": float(hi), "n_groups": len(idx_by_group)}
+
+
+TERNARY = ("supported", "unsupported", "contradicted")
+
+
+def ternary_report(labels, probs, n_boot: int = 1000, seed: int = 0) -> dict:
+    """Three-class evaluation for verifiers that output (n, 3) probabilities in TERNARY order.
+
+    Reports accuracy, macro-F1 (with bootstrap CI), per-class precision/recall/F1 and the
+    confusion matrix (rows = gold, columns = predicted).
+    """
+    gold = np.asarray([TERNARY.index(getattr(lab, "value", lab)) for lab in labels])
+    probs = np.asarray(probs, dtype=float)
+    if probs.shape != (len(gold), 3):
+        raise ValueError("probs must have shape (n, 3)")
+    pred = probs.argmax(1)
+
+    def macro_f1(g, pr):
+        f1s = []
+        for c in range(3):
+            tp = np.sum((pr == c) & (g == c))
+            fp = np.sum((pr == c) & (g != c))
+            fn = np.sum((pr != c) & (g == c))
+            f1s.append(0.0 if tp == 0 else 2 * tp / (2 * tp + fp + fn))
+        return float(np.mean(f1s))
+
+    rng = np.random.default_rng(seed)
+    boots = [macro_f1(gold[i], pred[i]) for i in (rng.integers(0, len(gold), len(gold)) for _ in range(n_boot))]
+    conf = np.zeros((3, 3), dtype=int)
+    for g, pr in zip(gold, pred):
+        conf[g, pr] += 1
+    per_class = {}
+    for c, name in enumerate(TERNARY):
+        tp, fp, fn = conf[c, c], conf[:, c].sum() - conf[c, c], conf[c, :].sum() - conf[c, c]
+        prec = float(tp / (tp + fp)) if tp + fp else 0.0
+        rec = float(tp / (tp + fn)) if tp + fn else 0.0
+        per_class[name] = {"precision": prec, "recall": rec, "f1": 0.0 if prec + rec == 0 else 2 * prec * rec / (prec + rec), "support": int(conf[c].sum())}
+    return {
+        "accuracy": float(np.mean(gold == pred)),
+        "macro_f1": {"point": macro_f1(gold, pred), "lo": float(np.percentile(boots, 2.5)), "hi": float(np.percentile(boots, 97.5))},
+        "per_class": per_class,
+        "confusion": {"rows_gold_cols_pred": list(TERNARY), "matrix": conf.tolist()},
+    }
