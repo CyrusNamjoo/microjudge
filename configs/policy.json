@@ -1,0 +1,22 @@
+{
+  "stage1": {
+    "verifier": "hhem-2.1-open",
+    "temperature": 1.5573380028166608,
+    "threshold": 0.54,
+    "abstain_margin": 0.18211646470441606
+  },
+  "stage2": {
+    "verifier": "minicheck-deberta-v3-large",
+    "temperature": 2.407160433671502,
+    "threshold": 0.46,
+    "abstain_margin": 0.25012598499061744
+  },
+  "band": 0.24,
+  "fitted_on": {
+    "dev1": "results/curated/cascade/20261204T092722Z_hhem-2.1-open_llm-aggrefact-dev-sps100",
+    "dev2": "results/curated/cascade/20261204T093437Z_minicheck-deberta-v3-large_llm-aggrefact-dev-sps100",
+    "coverage_target": 0.8,
+    "n": 1100,
+    "experiment": "EXP-010"
+  }
+}

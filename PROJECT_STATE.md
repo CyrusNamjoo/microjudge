@@ -53,8 +53,10 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 9 | ~~Ternary NLI baseline~~ (done, negative: EXP-008 → product is binary) | Claude/Owner |
 | 10 | ~~CPU latency benchmark~~ (done, EXP-007) | Claude/Owner |
 | 11 | ~~Cascade validation~~ (done, EXP-009: HHEM default, cascade optional) | Claude/Owner |
-| 12 | Abstention/escalation policy on HHEM (G3 re-run with HHEM, uses EXP-009 predictions, CPU only) | Claude |
-| 13 | `microjudge` pipeline module + FastAPI `serve` + Docker + CI | Claude |
+| 12 | ~~Abstention/escalation policy~~ (done, EXP-010; `configs/policy.json`) | Claude |
+| 13 | ~~Service core, FastAPI API, Dockerfile~~ (done; 64 tests) | Claude |
+| 14 | Owner smoke test: run the API locally or with Docker and send one request (~20 min) | Owner |
+| 15 | README rewrite with results and limits, demo, interview notes | Claude |
 | 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
 ## Pending owner decisions

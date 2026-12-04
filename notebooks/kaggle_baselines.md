@@ -148,3 +148,21 @@ python -m microjudge.eval.cascade \
   --out results/casc
 cd results && zip -qr /kaggle/working/cascade_results.zip casc && ls -la /kaggle/working/cascade_results.zip
 ```
+
+## API smoke test (real HHEM, CPU)
+Session: **Accelerator: None**, internet on. Run Cell 0 first.
+```bash
+%%bash
+cd /kaggle/working/microjudge
+pip -q install ".[serve]"
+nohup python -m microjudge.api --policy configs/policy.json --mode fast --port 8000 > api.log 2>&1 &
+for i in $(seq 1 60); do curl -s localhost:8000/health && break; sleep 5; done; echo
+curl -s -X POST localhost:8000/verify -H "Content-Type: application/json" \
+  -d '{"document":"Employees are entitled to 20 days of paid annual leave per year.","claim":"Employees get 20 days of paid annual leave each year."}'; echo
+curl -s -X POST localhost:8000/verify -H "Content-Type: application/json" \
+  -d '{"document":"Employees are entitled to 20 days of paid annual leave per year.","claim":"Employees get 30 days of paid annual leave each year."}'; echo
+curl -s -X POST localhost:8000/verify -H "Content-Type: application/json" \
+  -d '{"document":"Employees are entitled to 20 days of paid annual leave per year.","claim":"Unused leave is paid out when employees resign."}'; echo
+curl -s localhost:8000/stats; echo
+tail -5 api.log
+```

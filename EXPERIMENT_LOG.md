@@ -468,3 +468,26 @@ Macro BAcc [95% CI], dev-fitted thresholds and band:
 4. **The band does not transfer:** fitted for a 28% stage-2 rate on LLM-AggreFact, it sends 52% of RAGTruth to stage 2
    (HHEM is less confident there), nearly doubling cost. Production lesson: the escalation rate must be monitored per
    deployment and the band re-fitted on in-domain data. This goes into the serving design and the README.
+
+## EXP-010 Decision policy and abstention for the shipped verifier (G3 re-run with HHEM) — 2026-12-04 — done
+**Config.** `python -m microjudge.policy fit` on the EXP-009 LLM-AggreFact **dev** predictions only → `configs/policy.json`:
+HHEM T = 1.56, threshold 0.54 on the calibrated score, abstain margin 0.182 (80% dev coverage); cascade band 0.24,
+MiniCheck-DeBERTa T = 2.41, threshold 0.46, abstain margin 0.250. Evaluated unchanged on the three test sets
+(`python -m microjudge.policy evaluate`). CPU only, no new model runs.
+
+| Test set | Mode | Coverage | Risk on answered | Macro BAcc on answered | Fast: risk at full coverage → answered (reduction [95% CI]) |
+|---|---|---|---|---|---|
+| LLM-AggreFact | fast | 0.81 | 0.171 | 0.760 | 0.210 → 0.171 (0.039 [0.026, 0.054]) |
+| LLM-AggreFact | accurate | 0.79 | 0.157 | 0.779 | |
+| RAGTruth | fast | **0.60** | 0.131 | 0.738 | 0.254 → 0.131 (0.124 [0.100, 0.149]) |
+| RAGTruth | accurate | **0.52** | 0.136 | 0.727 | |
+| Domain v0 | fast | 0.80 | 0.150 | 0.850 | 0.190 → 0.150 (0.040 [0.006, 0.083]) |
+| Domain v0 | accurate | 0.75 | 0.110 | 0.875 | |
+
+**Conclusions.**
+1. **G3 holds for the shipped verifier on all three held-out sets:** abstaining on ~20% cuts the error on answered
+   requests (CIs exclude zero everywhere).
+2. Accurate mode lowers risk further on LLM-AggreFact and the domain set at similar coverage, but not on RAGTruth.
+3. **Coverage does not transfer:** fitted for 80%, the policy answers only 60% (fast) / 52% (accurate) of RAGTruth. The
+   service therefore reports rolling abstain and stage-2 rates (`GET /stats`), and the README tells users to re-fit the
+   policy on a small labelled in-domain sample.

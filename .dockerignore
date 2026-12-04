@@ -1,0 +1,9 @@
+.git
+data
+results
+notebooks
+tests
+docs
+**/__pycache__
+.pytest_cache
+*.zip
