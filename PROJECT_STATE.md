@@ -56,7 +56,8 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 12 | ~~Abstention/escalation policy~~ (done, EXP-010; `configs/policy.json`) | Claude |
 | 13 | ~~Service core, FastAPI API, Dockerfile~~ (done; 64 tests) | Claude |
 | 14 | ~~API smoke test with real HHEM~~ (done 2026-12-04, Kaggle CPU: 3/3 correct verdicts — supported / wrong number not_supported / unstated payout not_supported; 0.1–0.3 s on one-sentence documents) | Owner |
-| 15 | README rewrite with results and limits, demo, interview notes | Claude |
+| 15 | ~~README rewrite~~ and ~~interview notes~~ (`docs/interview_notes.md`) done | Claude |
+| 16 | Demo (Hugging Face Space), MIT licence, LinkedIn post draft; owner makes the repo public when ready | Claude/Owner |
 | 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
 ## Pending owner decisions
