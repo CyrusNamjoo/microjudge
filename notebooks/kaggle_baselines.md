@@ -114,3 +114,15 @@ python -m microjudge.eval.run --verifier nli-deberta-v3-large --dataset ragtruth
   --path $R/response.jsonl --source-info $R/source_info.jsonl --sample-per-source 300 --seed 0 --out results/nli
 cd results && zip -qr /kaggle/working/nli_results.zip nli && ls -la /kaggle/working/nli_results.zip
 ```
+
+## CPU latency (gate G4, EXP-007)
+Session settings: **Accelerator: None** (CPU only), internet on, `microjudge-domain` attached. Run Cell 0 first.
+```bash
+%%bash
+cd /kaggle/working/microjudge
+D=$(find /kaggle/input -name domain_v0.jsonl | head -1)
+for v in minicheck-deberta-v3-large minicheck-flan-t5-large hhem-2.1-open lettucedetect-base; do
+  CUDA_VISIBLE_DEVICES= python -m microjudge.eval.latency --verifier $v --path "$D" --n 40 --out results/latency
+done
+cd results && zip -qr /kaggle/working/latency_results.zip latency && ls -la /kaggle/working/latency_results.zip
+```
