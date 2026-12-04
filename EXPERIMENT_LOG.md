@@ -265,6 +265,22 @@ Final labels: **18 supported, 18 unsupported, 8 contradicted** (n=44). Again all
 
 **Running total (3 documents): 117 examples — 56 supported, 44 unsupported, 17 contradicted.**
 Agreement by document: κ 0.67 → 0.40 → 0.63.
+
+### Document 4: vic-flex-specific (VPS flexible working arrangements – specific circumstances, 782 words) — 2026-12-04
+22 questions; prompts built with `make_prompts --domain "Victorian Public Service employment policy and Australian
+workplace law"`. Rounds: with-excerpt (18 kept, 2 flagged), forced-answer (8), from-memory (7), Llama (15). 48 rows.
+
+**Double annotation:** raw agreement **0.89**, Cohen's kappa **0.83** (n=46, excluding the 2 pre-flagged rows) —
+the highest so far. The 5 disagreements were all borderline readings (hedged "all employees … subject to
+eligibility"; a service requirement the document never mentions; "must" vs "may consider"; an upper limit on
+how early to apply vs "as far in advance as practicable"; casuals in a category list the excerpt does not contain).
+Both annotators judged them genuinely ambiguous → all 5 flagged `unsure` and dropped (rule 11).
+
+Final labels (n=41): **19 supported, 16 unsupported, 6 contradicted**. First ChatGPT contradiction appeared
+(from-memory: arrangement "may be transferred to a new role" vs "not transferrable"); Llama produced 5.
+
+**Running total (4 documents): 158 examples — 75 supported, 60 unsupported, 23 contradicted.**
+Agreement by document: κ 0.67 → 0.40 → 0.63 → 0.83.
 ## EXP-004 Calibration and selective prediction (gate G3) — 2026-12-02 — done
 **Hypothesis.** After fitting threshold + temperature on dev, abstaining on the least confident
 examples lowers test error, with a paired-bootstrap CI excluding zero.

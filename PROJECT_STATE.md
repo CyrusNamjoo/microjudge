@@ -5,7 +5,7 @@ _Last updated: 2026-12-02 by Claude (Lead Engineer)._
 ## Current phase
 **Phase 0 — Feasibility spike, week 1.**
 Gates: **G1 met** (EXP-001) · **G3 met, modest effect** (EXP-004: escalating ~22% cuts error 20.5% → 15.6% for MiniCheck-FT5) ·
-**G2(b) provisionally met** (EXP-002: no verifier separates contradicted from unsupported; AUROC CIs include 0.5; mapping audit pending) · **G2(a) in progress** (domain set: 3/12 documents labelled, 117 examples — 56 S / 44 U / 17 C; all 12 excerpts ready; double-annotated, κ 0.67 / 0.40 / 0.63) · **G4 open** (CPU latency).
+**G2(b) provisionally met** (EXP-002: no verifier separates contradicted from unsupported; AUROC CIs include 0.5; mapping audit pending) · **G2(a) in progress** (domain set: 4/12 documents labelled, 158 examples — 75 S / 60 U / 23 C; all 12 excerpts ready; double-annotated, κ 0.67 / 0.40 / 0.63 / 0.83) · **G4 open** (CPU latency).
 Plan: [docs/spike_plan.md](docs/spike_plan.md).
 
 ## Completed
