@@ -21,6 +21,9 @@ baselines = [
   "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main",
 ]
 
+# Downloading and extracting domain-set source documents (fetch_sources).
+data = ["requests", "beautifulsoup4", "pypdf", "python-docx"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

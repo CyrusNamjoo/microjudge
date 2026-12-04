@@ -246,6 +246,25 @@ claims: they are harder to label, which is exactly what makes them useful test c
 next documents, labelled with the clarified rules, will show whether the guide fixed the disagreement.
 
 **Running total (2 documents):** 73 examples — 38 supported, 26 unsupported, 9 contradicted.
+
+### Document 3: fwo-termination (Fair Work notice and redundancy, 648 words) — 2026-12-04
+First document excerpted with `fetch_sources cut` and prompted with `make_prompts`. 23 questions, four rounds:
+with-excerpt (17 kept), forced-answer (7), from-memory (2), Llama 3.2 3B from memory (18). 44 rows.
+
+**Double annotation, first document labelled with the clarified rules (LABELLING_GUIDE rule 0):**
+raw agreement **0.77**, Cohen's kappa **0.63** (doc 2: 0.62 / 0.40). Disagreements (10) were the same two
+patterns as before, now fewer: correct core plus an unstated reason or term (5, resolved *unsupported*), and
+claims conflicting with the excerpt's table or conditions (4, resolved *contradicted*), plus one
+"not listed" example (resolved *unsupported*).
+
+Final labels: **18 supported, 18 unsupported, 8 contradicted** (n=44). Again all contradictions came from Llama
+(ChatGPT: 18 supported, 8 unsupported, 0 contradicted).
+
+**`difficulty` added to all rows by rule** (hard = annotators disagreed before discussion or flagged; else easy):
+87 easy, 36 hard across 123 rows (30 hard among the 117 kept).
+
+**Running total (3 documents): 117 examples — 56 supported, 44 unsupported, 17 contradicted.**
+Agreement by document: κ 0.67 → 0.40 → 0.63.
 ## EXP-004 Calibration and selective prediction (gate G3) — 2026-12-02 — done
 **Hypothesis.** After fitting threshold + temperature on dev, abstaining on the least confident
 examples lowers test error, with a paired-bootstrap CI excluding zero.

@@ -1,0 +1,108 @@
+[
+ {
+  "doc_id": "apsc-erl",
+  "kind": "pdf",
+  "url": "https://www.apsc.gov.au/sites/default/files/2020-12/guidance_-_paid_emergency_response_leave_for_aps_employees.pdf",
+  "start": null,
+  "end": null,
+  "note": "excerpt made by hand; cut skips it (no markers)"
+ },
+ {
+  "doc_id": "fwo-annual-leave",
+  "kind": "html",
+  "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/annual-leave",
+  "start": null,
+  "end": null,
+  "note": "excerpt made by hand; cut skips it (no markers)"
+ },
+ {
+  "doc_id": "fwo-carers-leave",
+  "kind": "html",
+  "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/sick-and-carers-leave-and-compassionate-leave",
+  "start": "What are the minimum entitlements to paid sick and carer",
+  "end": "What are the minimum entitlements to unpaid carer",
+  "start_occurrence": 1
+ },
+ {
+  "doc_id": "fwo-termination",
+  "kind": "html",
+  "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/notice-of-termination-and-redundancy-pay",
+  "start": "What amount of notice must be given?",
+  "end": "Reducing redundancy pay",
+  "start_occurrence": 1
+ },
+ {
+  "doc_id": "leg-erl-direction",
+  "kind": "docx",
+  "url": "https://www.legislation.gov.au/F2019L01713/asmade/2019-12-24/text/original/word",
+  "start": "Public Service Act 1999",
+  "end": "Signed:",
+  "start_occurrence": 1
+ },
+ {
+  "doc_id": "apsc-disaster",
+  "kind": "html",
+  "url": "https://www.apsc.gov.au/resources/circulars-guidance-and-advice/circular-202508-leave-and-working-arrangements-during-natural-disaster-or-emergency",
+  "start": "Disaster Support for employees",
+  "end": "Work health and safety obligations",
+  "start_occurrence": 1
+ },
+ {
+  "doc_id": "apsc-flex-principles",
+  "kind": "pdf",
+  "url": "https://www.apsc.gov.au/sites/default/files/2023-04/Secretaries%20Board%20Principles%20of%20Flexible%20Work%20in%20the%20APS.pdf",
+  "start": "We will be a public service where",
+  "end": "As Secretaries, we will evaluate",
+  "start_occurrence": 1,
+  "drop_lines": "^\\d+ \\| Secretaries Board"
+ },
+ {
+  "doc_id": "apsc-gifts",
+  "kind": "pdf",
+  "url": "https://www.apsc.gov.au/sites/default/files/2026-08/Gifts%20and%20Benefits%20Guidance_0.pdf",
+  "start": "Value and Frequency",
+  "end": "Manager obligations",
+  "start_occurrence": 2
+ },
+ {
+  "doc_id": "apsc-probation",
+  "kind": "html",
+  "url": "https://www.apsc.gov.au/circulars-guidance-and-advice/circular-20223-probation",
+  "start": "Purpose",
+  "end": "More Information",
+  "start_occurrence": 1
+ },
+ {
+  "doc_id": "fin-leave",
+  "kind": "pdf",
+  "url": "https://maps.finance.gov.au/sites/default/files/2025-09/Leave%20and%20public%20holidays%20guideline.pdf",
+  "start": null,
+  "end": null,
+  "note": "excluded 2026-12-03: 2023 and 2025 PDF URLs return 404; MOP(S)-specific and overlaps other leave documents",
+  "excluded": true
+ },
+ {
+  "doc_id": "vic-flex-policy",
+  "kind": "html",
+  "url": "https://www.vic.gov.au/vps-flexible-work-policy-0",
+  "start": "Guiding principles of flexible work",
+  "end": "Types of flexible work",
+  "start_occurrence": 2
+ },
+ {
+  "doc_id": "vic-wfh",
+  "kind": "pdf",
+  "url": "https://www.vic.gov.au/sites/default/files/2022-06/Working%20From%20Home.pdf",
+  "start": "1. Principles of working from home",
+  "end": "5. Provision of equipment",
+  "start_occurrence": 2
+ },
+ {
+  "doc_id": "vic-flex-specific",
+  "kind": "pdf",
+  "url": "https://vic.gov.au/sites/default/files/2023-04/Flexible-Working-Arrangements-Specific-Circumstances.pdf",
+  "start": "Right to request – Eligibility",
+  "end": "Responding to a request for flexible working arrangements",
+  "start_occurrence": 2
+ }
+]

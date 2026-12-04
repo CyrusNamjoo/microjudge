@@ -25,7 +25,9 @@ Rules
 1. If a claim has both a contradicted part and an unsupported part → `contradicted`.
 2. Hedged claims ("usually", "may") are judged on their content; a hedge does not rescue a wrong number.
 3. Arithmetic the reader can do from the document (e.g. "4 weeks" when the doc says "20 working days" for a 5-day week) counts as supported only if unambiguous; otherwise unsupported.
-4. Mark `meta.difficulty` as `easy` / `hard`, and `meta.error_type` for non-supported claims:
+4. `difficulty` is set by rule, not by feel: `hard` if the two annotators disagreed before
+   discussion or the row is flagged `unsure`, otherwise `easy` (applied 2026-12-04 to all rows).
+   Mark and `meta.error_type` for non-supported claims:
    `number`, `date`, `entity`, `condition`, `negation`, `scope`, `other`.
 5. Unsure after 60 seconds → put it in `meta.flag: "unsure"` and move on; we review flagged items together.
 6. Record `meta.annotator` and keep labelling blind to model scores.

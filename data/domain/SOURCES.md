@@ -17,7 +17,7 @@ unchanged") live in this file; anyone redistributing the excerpts must carry thi
 | Victorian Public Sector Commission | CC BY 4.0 AU | https://www.vpsc.vic.gov.au/copyright | © Victorian Public Sector Commission, CC BY 4.0 |
 | Federal Register of Legislation | CC BY 4.0 (except Coat of Arms) | https://legislation.gov.au/terms-of-use | Federal Register of Legislation |
 
-Excluded for now: ACT CMTEDD "Personal Leave Guidelines" (licence on cmtedd.act.gov.au not
+Excluded: Dept of Finance "Leave and public holidays guideline" (fin-leave; PDF URLs return 404, MOP(S)-specific). ACT CMTEDD "Personal Leave Guidelines" (licence on cmtedd.act.gov.au not
 confirmed); FOI-released agency policies (public, but licence unclear).
 
 ## Documents
@@ -27,25 +27,25 @@ exceptions. Record the excerpt's section heading in the "Excerpt" column when yo
 | doc_id | Title | Publisher | Topic | URL | Excerpt (fill in) |
 |---|---|---|---|---|---|
 | apsc-erl | Guidance for Agency Heads: Paid emergency response leave for APS employees | APSC | leave | https://www.apsc.gov.au/sites/default/files/2020-12/guidance_-_paid_emergency_response_leave_for_aps_employees.pdf | paras 9–28 (Eligible emergency service activities → Refusing a request), text unchanged, 794 words |
-| leg-erl-direction | Prime Minister's direction under s21(1) — paid emergency response leave (2019) | Fed. Register of Legislation | leave | https://www.legislation.gov.au/F2019L01713/asmade/2019-12-24/text/original/word | |
-| apsc-disaster | Circular 2025/08: Leave and working arrangements during a natural disaster or emergency | APSC | leave / flexible work | https://www.apsc.gov.au/resources/circulars-guidance-and-advice/circular-202508-leave-and-working-arrangements-during-natural-disaster-or-emergency | |
-| apsc-flex-principles | Secretaries Board: Principles of flexible work in the APS | APSC | flexible work | https://www.apsc.gov.au/sites/default/files/2023-04/Secretaries%20Board%20Principles%20of%20Flexible%20Work%20in%20the%20APS.pdf | |
-| apsc-gifts | Circular 2026/03: APS Gifts and Benefits Guidance Review (and linked guidance) | APSC | conduct | https://www.apsc.gov.au/index.php/resources/circulars-and-guidance | |
-| apsc-probation | Circular 2022/3: Probation | APSC | employment | https://apsc.gov.au/resources?page=15 | |
-| fin-leave | Leave and public holidays Guideline (November 2023) | Dept of Finance | leave | https://maps.finance.gov.au/sites/default/files/2023-11/Leave%20and%20public%20holidays%20Guideline_November-2023.pdf | |
-| fwo-annual-leave | Annual leave fact sheet | Fair Work Ombudsman | leave | https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/annual-leave | |
-| fwo-carers-leave | Personal/carer's leave fact sheet (find on the fact sheets index) | Fair Work Ombudsman | leave | https://www.fairwork.gov.au/how-we-will-help/templates-and-guides/fact-sheets | |
-| fwo-termination | Notice of termination and redundancy pay fact sheet (find on the fact sheets index) | Fair Work Ombudsman | ending employment | https://www.fairwork.gov.au/how-we-will-help/templates-and-guides/fact-sheets | |
-| vic-flex-policy | VPS Flexible work policy | Victorian Government | flexible work | https://www.vic.gov.au/vps-flexible-work-policy-0 | |
-| vic-wfh | Working From Home — supplementary guidance (VPS Agreement cl. 22) | Victorian Government | flexible work | https://www.vic.gov.au/sites/default/files/2022-06/Working%20From%20Home.pdf | |
-| vic-flex-specific | Flexible Working Arrangements — Specific Circumstances | Victorian Government | flexible work | https://vic.gov.au/sites/default/files/2023-04/Flexible-Working-Arrangements-Specific-Circumstances.pdf | |
-
+| leg-erl-direction | Prime Minister's direction under s21(1) — paid emergency response leave (2019) | Fed. Register of Legislation | leave | https://www.legislation.gov.au/F2019L01713/asmade/2019-12-24/text/original/word | whole direction (title → before signature), 279 words, text unchanged |
+| apsc-disaster | Circular 2025/08: Leave and working arrangements during a natural disaster or emergency | APSC | leave / flexible work | https://www.apsc.gov.au/resources/circulars-guidance-and-advice/circular-202508-leave-and-working-arrangements-during-natural-disaster-or-emergency | "Disaster Support for employees" → before "Work health and safety obligations", 888 words, text unchanged |
+| apsc-flex-principles | Secretaries Board: Principles of flexible work in the APS | APSC | flexible work | https://www.apsc.gov.au/sites/default/files/2023-04/Secretaries%20Board%20Principles%20of%20Flexible%20Work%20in%20the%20APS.pdf | "We will be a public service where…" → before closing paragraph, page headers removed, 646 words, text unchanged |
+| apsc-gifts | Gifts and Benefits: Guidance for APS agencies, employees and senior officials (2026) | APSC | conduct | https://www.apsc.gov.au/sites/default/files/2026-08/Gifts%20and%20Benefits%20Guidance_0.pdf | Part B "Value and Frequency" → before "Manager obligations", 603 words, text unchanged |
+| apsc-probation | Circular 2022/3: Probation | APSC | employment | https://www.apsc.gov.au/circulars-guidance-and-advice/circular-20223-probation | "Purpose" → before "More Information", 604 words, text unchanged |
+| fin-leave | Leave and public holidays guideline (September 2025, MOP(S) Act employees) | Dept of Finance | leave | https://maps.finance.gov.au/sites/default/files/2025-09/Leave%20and%20public%20holidays%20guideline.pdf | |
+| fwo-annual-leave | Annual leave fact sheet | Fair Work Ombudsman | leave | https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/annual-leave | sections "When can annual leave be taken?" → "Can annual leave be cashed out?" (overview on accrual, casuals and shiftworkers not included), text unchanged, 1,013 words |
+| fwo-carers-leave | Sick and carer's leave and compassionate leave fact sheet | Fair Work Ombudsman | leave | https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/sick-and-carers-leave-and-compassionate-leave | "What are the minimum entitlements to paid sick and carer’s leave?" → before "Unpaid carer’s leave", 555 words, text unchanged |
+| fwo-termination | Notice of termination and redundancy pay fact sheet | Fair Work Ombudsman | ending employment | https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/notice-of-termination-and-redundancy-pay | "What amount of notice must be given?" → before "Reducing redundancy pay", 648 words, text unchanged |
+| vic-flex-policy | VPS Flexible work policy | Victorian Government | flexible work | https://www.vic.gov.au/vps-flexible-work-policy-0 | "Guiding principles of flexible work" → before "Types of flexible work", 680 words, text unchanged |
+| vic-wfh | Working From Home — supplementary guidance (VPS Agreement cl. 22) | Victorian Government | flexible work | https://www.vic.gov.au/sites/default/files/2022-06/Working%20From%20Home.pdf | section 1 "Principles of working from home" → before section 5, page footers removed, 840 words, text unchanged |
+| vic-flex-specific | Flexible Working Arrangements — Specific Circumstances | Victorian Government | flexible work | https://vic.gov.au/sites/default/files/2023-04/Flexible-Working-Arrangements-Specific-Circumstances.pdf | "Right to request – Eligibility" → before "Responding to a request…", page footers removed, 782 words, text unchanged |
 Notes
 - `apsc-erl` and `leg-erl-direction` cover the same entitlement from two sources; useful for
   checking that verifiers judge against the *given* document, not general knowledge.
 - Fair Work material is CC BY-NC: fine for this non-commercial portfolio project; do not use
   it in anything commercial.
-- Several Fair Work and APSC entries are index pages: open them and pick the named document.
+- Download and excerpting are scripted: `data/domain/sources.json` + `python -m microjudge.data.fetch_sources fetch|cut`
+  (markers = headings; text is never edited beyond extraction and whitespace clean-up).
 
 ## Question seeds
 Ask each question to a free AI assistant **with the excerpt pasted in**, save the answer as

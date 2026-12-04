@@ -17,6 +17,8 @@ data/private/
 data/domain/*.jsonl
 !data/domain/schema_example.jsonl
 data/domain/docs/
+data/domain/raw/
+data/domain/prompts/
 data/domain/labels.csv
 
 # Secrets
