@@ -391,4 +391,33 @@ HHEM 10/20 vs 9/24, Lettuce 12/20 vs 15/24.
 3. Domain set v0 is kept as a sanity and demo set with this limitation stated. It is not used for model
    selection claims. See ADR-011.
 
-## EXP-007 CPU latency — planned
+## EXP-007 CPU latency — planned (next)
+
+## EXP-008 Ternary NLI baseline (ADR-011 third option) — 2026-12-04 — done (negative)
+**Question.** Can an off-the-shelf 3-class NLI model give usable ternary verdicts without training?
+**Config.** `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` (MIT), verifier `nli-deberta-v3-large`:
+premise = 300-word document chunk (overlap 50), hypothesis = claim; per example, the chunk with the largest
+P(entail) or P(contra) supplies the distribution. No truncated chunks. T4. Same data as EXP-005 and EXP-002.
+
+| Data | Binary pooled BAcc @0.5 | Binary AUROC | Ternary acc | Ternary macro-F1 [95% CI] | Subtype AUROC from P(contra share) [95% CI] |
+|---|---|---|---|---|---|
+| Domain v0 (n=158) | 0.662 [0.585, 0.732] | 0.728 | 0.494 | 0.372 [0.292, 0.448] | 0.640 [0.499, 0.776] |
+| RAGTruth (n=900) | 0.513 [0.493, 0.532] | 0.654 | 0.623 | 0.302 [0.277, 0.328] | 0.561 [0.502, 0.620] |
+
+For reference, binary AUROC on the domain set: MiniCheck-DeBERTa 0.921, MiniCheck-FT5 0.912.
+Confusion (gold rows S/U/C → predicted S/U/C): domain [[65,2,8],[50,8,2],[15,3,5]]; RAGTruth [[548,10,24],[147,5,6],[149,3,8]].
+
+**Conclusions.**
+1. **The third option fails.** The model almost never predicts "neutral": 50 of 60 unsupported domain claims and
+   147 of 158 unsupported RAGTruth responses are called entailed (median P(entail) 0.46 on the domain misses).
+   Generic NLI training does not treat "adds detail the source lacks" as neutral, which is exactly what
+   grounding verifiers like MiniCheck were trained for.
+2. It is a poor binary verifier too (AUROC 0.73 vs 0.92 for MiniCheck on the domain set; near chance on
+   RAGTruth, where responses are multi-sentence). The gap is too large for a threshold change to close.
+3. P(contradiction) carries at most a weak subtype signal (RAGTruth lower bound 0.502). Not good enough to ship
+   as a label.
+4. Decision (ADR-011 point 2): **MicroJudge ships binary verdicts** (supported / not supported) from
+   MiniCheck-DeBERTa with calibration, abstention and escalation. Ternary separation is documented as an open
+   gap in existing tools, with EXP-002/006/008 as evidence.
+**Not tried (deliberately):** sentence-level decomposition of multi-sentence responses (SummaC-style). It might
+help RAGTruth but cannot explain the failure on single-sentence domain claims, so it is not worth the time.

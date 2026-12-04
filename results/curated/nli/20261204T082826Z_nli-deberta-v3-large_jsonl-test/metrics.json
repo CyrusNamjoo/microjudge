@@ -1,0 +1,105 @@
+{
+  "n": 158,
+  "positive_rate": 0.47468354430379744,
+  "threshold": 0.5,
+  "balanced_accuracy": {
+    "point": 0.6620883534136546,
+    "lo": 0.5852106794841871,
+    "hi": 0.7316924608756356,
+    "n": 158
+  },
+  "unsupported_detection": {
+    "precision": 0.6704545454545454,
+    "recall": 0.7108433734939759,
+    "f1": 0.6900584795321637,
+    "support": 83
+  },
+  "supported": {
+    "precision": 0.6571428571428571,
+    "recall": 0.6133333333333333,
+    "f1": 0.6344827586206896,
+    "support": 75
+  },
+  "brier": 0.24731602565579566,
+  "ece": 0.17993536215316785,
+  "aurc": 0.25763845860566226,
+  "per_source_balanced_accuracy": {
+    "domain/apsc-erl": 0.6868686868686869,
+    "domain/fwo-annual-leave": 0.6666666666666667,
+    "domain/fwo-termination": 0.5576923076923077,
+    "domain/vic-flex-specific": 0.7655502392344498,
+    "_macro": 0.6691944751155278
+  },
+  "macro_balanced_accuracy": {
+    "point": 0.6691944751155278,
+    "lo": 0.5920922414681121,
+    "hi": 0.7412326467956063,
+    "n_groups": 4
+  },
+  "subtype_separation_auroc": {
+    "point": 0.45217391304347826,
+    "lo": 0.2941218373863915,
+    "hi": 0.6230150241914948,
+    "n": 83,
+    "direction_free": 0.5478260869565217
+  },
+  "ternary": {
+    "accuracy": 0.4936708860759494,
+    "macro_f1": {
+      "point": 0.3721607727973459,
+      "lo": 0.29172667561490023,
+      "hi": 0.4477173563309958
+    },
+    "per_class": {
+      "supported": {
+        "precision": 0.5,
+        "recall": 0.8666666666666667,
+        "f1": 0.6341463414634146,
+        "support": 75
+      },
+      "unsupported": {
+        "precision": 0.6153846153846154,
+        "recall": 0.13333333333333333,
+        "f1": 0.2191780821917808,
+        "support": 60
+      },
+      "contradicted": {
+        "precision": 0.3333333333333333,
+        "recall": 0.21739130434782608,
+        "f1": 0.26315789473684204,
+        "support": 23
+      }
+    },
+    "confusion": {
+      "rows_gold_cols_pred": [
+        "supported",
+        "unsupported",
+        "contradicted"
+      ],
+      "matrix": [
+        [
+          65,
+          2,
+          8
+        ],
+        [
+          50,
+          8,
+          2
+        ],
+        [
+          15,
+          3,
+          5
+        ]
+      ]
+    }
+  },
+  "subtype_separation_auroc_pcontra": {
+    "point": 0.6398550724637682,
+    "lo": 0.49910769514725833,
+    "hi": 0.7763389292196007,
+    "n": 83,
+    "direction_free": 0.6398550724637682
+  }
+}

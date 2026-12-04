@@ -4,7 +4,7 @@ _Last updated: 2026-12-04 by Claude (Lead Engineer)._
 
 ## Current phase
 **Phase 0 closing (spike week 2). Decision made: ADR-011** — no custom training; ternary verdict to be tested with an
-existing NLI model; MiniCheck-DeBERTa as provisional binary verifier; domain labelling stopped at 158 examples.
+existing NLI model (tested: failed, EXP-008 → **binary product**); MiniCheck-DeBERTa as provisional binary verifier; domain labelling stopped at 158 examples.
 Gates: **G1 met** (EXP-001) · **G3 met, modest** (EXP-004) · **G2**: RAGTruth shows no subtype separation (EXP-002);
 domain set v0 cannot decide G2(a) because labels are predictable from the generator (EXP-005/006) · **G4 open** (EXP-007).
 Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
@@ -50,9 +50,9 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 7b | Blind audit of 30 RAGTruth labels (`python -m microjudge.data.ragtruth_audit sample ...`, then `score`) | Owner labels, Claude analyses |
 | 8a | ~~Interim domain evaluation~~ (EXP-005) and ~~bias diagnostics~~ (EXP-006) | Owner/Claude |
 | 8b | ~~GO/PIVOT decision~~ → ADR-011 (owner delegated) | Claude |
-| 9 | Ternary NLI baseline: wrapper (Claude), Kaggle run on RAGTruth + domain (owner, ~20 min) | Claude/Owner |
+| 9 | ~~Ternary NLI baseline~~ (done, negative: EXP-008 → product is binary) | Claude/Owner |
 | 10 | CPU latency benchmark, EXP-007 (Claude script, owner runs) | Claude/Owner |
-| 7b | RAGTruth 30-item audit (owner, ~45 min) — only if the NLI baseline result depends on the mapping | Owner |
+| 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
 ## Pending owner decisions
 - Repository licence (none chosen yet; MIT is the common default for portfolio projects).

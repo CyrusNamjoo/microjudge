@@ -1,0 +1,32 @@
+{
+  "run_name": "20261204T082826Z_nli-deberta-v3-large_jsonl-test",
+  "timestamp_utc": "2026-12-04T08:28:46.930312+00:00",
+  "config": {
+    "verifier": "nli-deberta-v3-large",
+    "dataset": "jsonl",
+    "split": "test",
+    "path": "/kaggle/input/datasets/sirousnamjoo/microjudge-domain/domain_v0.jsonl",
+    "source_info": null,
+    "limit": null,
+    "sample_per_source": null,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/nli"
+  },
+  "verifier": {
+    "name": "nli:DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "model_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": null,
+    "chunk_words": 300,
+    "chunk_overlap": 50,
+    "n_chunks_total": 518,
+    "n_truncated_chunks": 0,
+    "aggregation": "chunk with max(P(entail), P(contra)); its full distribution"
+  },
+  "n_examples": 158,
+  "wall_seconds": 19.431061190999998,
+  "seconds_per_example": 0.12298139994303796,
+  "git_sha": "889933907603a3cb5e2ae00cec93abb37fbca65c",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

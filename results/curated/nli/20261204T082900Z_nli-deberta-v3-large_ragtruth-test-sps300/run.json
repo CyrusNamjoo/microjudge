@@ -1,0 +1,32 @@
+{
+  "run_name": "20261204T082900Z_nli-deberta-v3-large_ragtruth-test-sps300",
+  "timestamp_utc": "2026-12-04T08:30:34.649909+00:00",
+  "config": {
+    "verifier": "nli-deberta-v3-large",
+    "dataset": "ragtruth",
+    "split": "test",
+    "path": "/kaggle/working/RAGTruth/dataset/response.jsonl",
+    "source_info": "/kaggle/working/RAGTruth/dataset/source_info.jsonl",
+    "limit": null,
+    "sample_per_source": 300,
+    "seed": 0,
+    "threshold": 0.5,
+    "out": "results/nli"
+  },
+  "verifier": {
+    "name": "nli:DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "model_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": null,
+    "chunk_words": 300,
+    "chunk_overlap": 50,
+    "n_chunks_total": 1658,
+    "n_truncated_chunks": 749,
+    "aggregation": "chunk with max(P(entail), P(contra)); its full distribution"
+  },
+  "n_examples": 900,
+  "wall_seconds": 92.91032772200003,
+  "seconds_per_example": 0.10323369746888893,
+  "git_sha": "889933907603a3cb5e2ae00cec93abb37fbca65c",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

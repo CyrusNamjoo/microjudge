@@ -121,3 +121,5 @@ would cost the owner ~10 hours without fixing that.
    API, Docker, CI, report.
 **Consequences.** Spike closes in week 2. Roadmap compressed (ROADMAP.md). Owner time goes to running Kaggle
 cells and understanding the system, not labelling.
+**Outcome (2026-12-04, EXP-008).** The NLI model fails as a ternary verifier (macro-F1 0.37 domain, 0.30 RAGTruth;
+it labels most unsupported claims as entailed). Per point 2, MicroJudge is **binary**; ternary is an open gap.
