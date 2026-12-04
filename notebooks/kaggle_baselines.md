@@ -126,3 +126,25 @@ for v in minicheck-deberta-v3-large minicheck-flan-t5-large hhem-2.1-open lettuc
 done
 cd results && zip -qr /kaggle/working/latency_results.zip latency && ls -la /kaggle/working/latency_results.zip
 ```
+
+## Cascade validation (ADR-014, EXP-009)
+Session: **GPU T4**, internet on, `microjudge-domain` attached (not needed by this cell, harmless). Cell 0 first.
+```bash
+%%bash
+cd /kaggle/working/microjudge
+R=/kaggle/working/RAGTruth/dataset
+for v in hhem-2.1-open minicheck-deberta-v3-large; do
+  python -m microjudge.eval.run --verifier $v --dataset llm-aggrefact --split dev  --sample-per-source 100 --out results/casc
+  python -m microjudge.eval.run --verifier $v --dataset llm-aggrefact --split test --sample-per-source 100 --out results/casc
+  python -m microjudge.eval.run --verifier $v --dataset ragtruth --split test --path $R/response.jsonl \
+    --source-info $R/source_info.jsonl --sample-per-source 300 --seed 0 --out results/casc
+done
+g() { ls -d $1 | head -1; }
+python -m microjudge.eval.cascade \
+  --dev  $(g "results/casc/*_hhem-2.1-open_llm-aggrefact-dev*") $(g "results/casc/*_minicheck-deberta-v3-large_llm-aggrefact-dev*") \
+  --test aggrefact $(g "results/casc/*_hhem-2.1-open_llm-aggrefact-test*") $(g "results/casc/*_minicheck-deberta-v3-large_llm-aggrefact-test*") \
+  --test ragtruth  $(g "results/casc/*_hhem-2.1-open_ragtruth*") $(g "results/casc/*_minicheck-deberta-v3-large_ragtruth*") \
+  --test domain    $(g "results/curated/domain-v0-interim/*hhem*") $(g "results/curated/domain-v0-interim/*minicheck-deberta*") \
+  --out results/casc
+cd results && zip -qr /kaggle/working/cascade_results.zip casc && ls -la /kaggle/working/cascade_results.zip
+```
