@@ -391,7 +391,28 @@ HHEM 10/20 vs 9/24, Lettuce 12/20 vs 15/24.
 3. Domain set v0 is kept as a sanity and demo set with this limitation stated. It is not used for model
    selection claims. See ADR-011.
 
-## EXP-007 CPU latency — planned (next)
+## EXP-007 CPU latency (gate G4) — 2026-12-04 — done
+**Config.** Kaggle CPU session (no accelerator): 4 cores, torch 2.11.0+cpu chose 2 threads. One process per model.
+Single request (batch 1), 3 warm-up + 40 timed examples from domain v0 (seed 0; mean 820, max 1,043 input words).
+Raw: `results/curated/latency/`.
+
+| Verifier | p50 | p95 | mean | load | peak RAM |
+|---|---|---|---|---|---|
+| MiniCheck-DeBERTa-v3-L | 14.26 s | 15.81 s | 12.94 s | 48.6 s | 2,473 MB |
+| MiniCheck-Flan-T5-L | 11.82 s | 16.73 s | 12.87 s | 38.6 s | 4,353 MB |
+| HHEM-2.1-Open | **3.26 s** | 6.07 s | 3.52 s | 19.1 s | 1,177 MB |
+| LettuceDetect-base | 4.04 s | **4.53 s** | 3.79 s | **15.9 s** | **1,100 MB** |
+
+**Conclusions.**
+1. Both MiniCheck models take ~13 s per request on this CPU: too slow for interactive use as the only verifier.
+   HHEM is ~4× faster with half the RAM. (Kaggle's 2-thread CPU is a weak machine; a modern laptop will be
+   faster, but the ranking should hold. Not measured.)
+2. HHEM's accuracy is close to MiniCheck-DeBERTa where it matters: domain macro BAcc 0.810 vs 0.804, RAGTruth
+   macro 0.635 vs 0.600, best AURC on LLM-AggreFact (0.123), but lower LLM-AggreFact macro (0.717 vs 0.746).
+3. **Exploratory cascade (in-sample, domain v0 only):** HHEM decides when |P − 0.5| ≥ 0.2, otherwise MiniCheck-DeBERTa
+   decides. 15% of requests escalate and BAcc is 0.841 (HHEM alone 0.805, MiniCheck-DeBERTa alone 0.827), at an
+   expected ~5 s instead of ~13 s per request. The margin was chosen on the same data and the domain set is
+   confounded (EXP-006), so this is a hypothesis only. → ADR-014.
 
 ## EXP-008 Ternary NLI baseline (ADR-011 third option) — 2026-12-04 — done (negative)
 **Question.** Can an off-the-shelf 3-class NLI model give usable ternary verdicts without training?

@@ -6,7 +6,7 @@ _Last updated: 2026-12-04 by Claude (Lead Engineer)._
 **Phase 0 closing (spike week 2). Decision made: ADR-011** — no custom training; ternary verdict to be tested with an
 existing NLI model (tested: failed, EXP-008 → **binary product**); MiniCheck-DeBERTa as provisional binary verifier; domain labelling stopped at 158 examples.
 Gates: **G1 met** (EXP-001) · **G3 met, modest** (EXP-004) · **G2**: RAGTruth shows no subtype separation (EXP-002);
-domain set v0 cannot decide G2(a) because labels are predictable from the generator (EXP-005/006) · **G4 open** (EXP-007).
+domain set v0 cannot decide G2(a) because labels are predictable from the generator (EXP-005/006) · **G4 measured** (EXP-007: HHEM 3.3 s p50 on CPU, MiniCheck ~13 s) → verifier = HHEM→MiniCheck-DeBERTa cascade, pending validation (ADR-014).
 Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 
 ## Completed
@@ -51,7 +51,8 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 8a | ~~Interim domain evaluation~~ (EXP-005) and ~~bias diagnostics~~ (EXP-006) | Owner/Claude |
 | 8b | ~~GO/PIVOT decision~~ → ADR-011 (owner delegated) | Claude |
 | 9 | ~~Ternary NLI baseline~~ (done, negative: EXP-008 → product is binary) | Claude/Owner |
-| 10 | CPU latency benchmark, EXP-007 (Claude script, owner runs) | Claude/Owner |
+| 10 | ~~CPU latency benchmark~~ (done, EXP-007) | Claude/Owner |
+| 11 | Cascade + calibration: code (Claude); Kaggle GPU run of HHEM and MiniCheck-DeBERTa on LLM-AggreFact dev/test and RAGTruth, predictions saved (owner, ~30 min) | Claude/Owner |
 | 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
 ## Pending owner decisions

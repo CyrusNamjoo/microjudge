@@ -123,3 +123,16 @@ would cost the owner ~10 hours without fixing that.
 cells and understanding the system, not labelling.
 **Outcome (2026-12-04, EXP-008).** The NLI model fails as a ternary verifier (macro-F1 0.37 domain, 0.30 RAGTruth;
 it labels most unsupported claims as entailed). Per point 2, MicroJudge is **binary**; ternary is an open gap.
+
+## ADR-014 Verifier choice: two-stage cascade (HHEM first, MiniCheck-DeBERTa for uncertain cases) — Accepted, pending validation (2026-12-04)
+Supersedes ADR-011 point 3 (MiniCheck-DeBERTa alone).
+**Why.** MiniCheck-DeBERTa takes ~13 s per request on CPU; HHEM takes ~3.3 s with similar accuracy on the domain set
+and on RAGTruth (EXP-007). An exploratory cascade suggests most of MiniCheck's benefit at ~15% of its cost.
+**Design.** Stage 1 HHEM-2.1-Open (Apache-2.0). If its calibrated P(supported) is inside an uncertainty band, stage 2
+MiniCheck-DeBERTa-v3-L decides. If stage 2 is also uncertain, the request is escalated (abstain → human/larger model,
+G3 machinery).
+**Validation rule (fixed before running).** Band and thresholds are tuned on LLM-AggreFact dev only, then evaluated
+on LLM-AggreFact test, RAGTruth and domain v0. The cascade ships if its macro BAcc on LLM-AggreFact test is not
+worse than HHEM alone (paired bootstrap CI lower bound ≥ 0) at ≤ 30% stage-2 rate; otherwise HHEM ships alone and
+MiniCheck-DeBERTa is offered as an optional slower mode.
+
