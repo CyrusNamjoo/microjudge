@@ -4,6 +4,10 @@
 
 **[Try the live demo →](https://huggingface.co/spaces/SirousNamjoo/microjudge)** (free shared GPU; the first request after the Space wakes up can take about a minute)
 
+![MicroJudge pipeline and key results](docs/assets/microjudge_overview.png)
+
+[▶ Watch a 23-second demo](docs/assets/demo.mp4): supported, abstain and not-supported verdicts on the example document.
+
 Give it a document and a claim (for example, a chatbot's answer about an HR policy). It returns
 `supported`, `not_supported` or `abstain`, with a calibrated probability. `abstain` means
 "send this to a human". MicroJudge does not train a new model. It wraps open verifiers in a
