@@ -6,8 +6,6 @@
 
 ![MicroJudge pipeline and key results](docs/assets/microjudge_overview.png)
 
-[▶ Watch a 23-second demo](docs/assets/demo.mp4): supported, abstain and not-supported verdicts on the example document.
-
 Give it a document and a claim (for example, a chatbot's answer about an HR policy). It returns
 `supported`, `not_supported` or `abstain`, with a calibrated probability. `abstain` means
 "send this to a human". MicroJudge does not train a new model. It wraps open verifiers in a
@@ -113,10 +111,9 @@ recomputed without models (`python -m microjudge.eval.rescore`, `microjudge.eval
 | `src/microjudge/eval/` | Benchmark runner, metrics with bootstrap CIs, cascade, CPU latency |
 | `src/microjudge/data/` | LLM-AggreFact / RAGTruth loaders, policy-document set tooling |
 | `data/domain/` | Source list (licence-checked), labelling guide |
-| `docs/` | Spike plan, competitive landscape, scope, interview notes |
+| `docs/` | Spike plan, competitive landscape, scope |
 
-Project files: [PROJECT_STATE](PROJECT_STATE.md) · [ROADMAP](ROADMAP.md) · [DECISIONS](DECISIONS.md) ·
-[EXPERIMENT_LOG](EXPERIMENT_LOG.md) · [REVIEW_QUEUE](REVIEW_QUEUE.md) · [LEARNING_LOG](LEARNING_LOG.md)
+Project files: [ROADMAP](ROADMAP.md) · [DECISIONS](DECISIONS.md) · [EXPERIMENT_LOG](EXPERIMENT_LOG.md) · [REVIEW_QUEUE](REVIEW_QUEUE.md)
 
 Policy-document sources are listed with their licences in [data/domain/SOURCES.md](data/domain/SOURCES.md).
 Document text and labels are not committed.

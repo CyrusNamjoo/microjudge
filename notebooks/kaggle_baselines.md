@@ -99,7 +99,7 @@ Then download the `results/` folder (Output tab) and share it, or commit the
 `metrics.json` + `run.json` files of each run under `results/curated/`.
 
 If a cell fails, copy the full traceback into the chat; field-name and API
-mismatches are expected on the first run (see PROJECT_STATE.md → blockers).
+mismatches are expected on the first run.
 To pull code fixes into a running notebook: `!git pull` inside `microjudge/`.
 
 ## Ternary NLI baseline (ADR-011, EXP-008)

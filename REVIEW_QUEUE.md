@@ -43,7 +43,7 @@ Lead engineer's response:
   where the ternary NLI baseline disagrees with the gold label.
 - **Not answered:** a fairer cross-benchmark comparison (Q2). Proposal: report it descriptively only, and add a
   within-generator comparison on the domain set.
-Action taken: execution plan in PROJECT_STATE (week 2); decision moved to end of spike week 2.
+Action taken: execution plan for spike week 2; decision moved to end of spike week 2.
 
 Format for a recorded review:
 ```
