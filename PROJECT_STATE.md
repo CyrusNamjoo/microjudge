@@ -57,10 +57,10 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 13 | ~~Service core, FastAPI API, Dockerfile~~ (done; 64 tests) | Claude |
 | 14 | ~~API smoke test with real HHEM~~ (done 2026-12-04, Kaggle CPU: 3/3 correct verdicts — supported / wrong number not_supported / unstated payout not_supported; 0.1–0.3 s on one-sentence documents) | Owner |
 | 15 | ~~README rewrite~~ and ~~interview notes~~ (`docs/interview_notes.md`) done | Claude |
-| 16 | Demo (Hugging Face Space), MIT licence, LinkedIn post draft; owner makes the repo public when ready | Claude/Owner |
+| 16 | ~~Demo~~ live: https://huggingface.co/spaces/SirousNamjoo/microjudge (ZeroGPU; 2026-12-05 check: 4 examples → supported 0.87, abstain 0.43 on the partly-true carry-over claim, not_supported 0.03, supported 0.89). Licence: MIT | Claude/Owner |
+| 17 | LinkedIn post draft; final secrets/data check; owner makes the repo public | Claude/Owner |
 | 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
 ## Pending owner decisions
-- Repository licence (none chosen yet; MIT is the common default for portfolio projects).
 - Whether to use a hosted LLM judge as an extra baseline/escalation target in the spike
   (API cost; public data only). Default: **no**, until baselines are in.

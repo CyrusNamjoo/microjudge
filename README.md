@@ -2,6 +2,8 @@
 
 **Checks whether an AI answer is backed by its source document, runs on CPU, and abstains when unsure.**
 
+**[Try the live demo →](https://huggingface.co/spaces/SirousNamjoo/microjudge)** (free shared GPU; the first request after the Space wakes up can take about a minute)
+
 Give it a document and a claim (for example, a chatbot's answer about an HR policy). It returns
 `supported`, `not_supported` or `abstain`, with a calibrated probability. `abstain` means
 "send this to a human". MicroJudge does not train a new model. It wraps open verifiers in a
