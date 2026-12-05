@@ -3,11 +3,9 @@
 _Last updated: 2026-12-04 (evening) by Claude (Lead Engineer)._
 
 ## Current phase
-**Phase 0 closing (spike week 2). Decision made: ADR-011** — no custom training; ternary verdict to be tested with an
-existing NLI model (tested: failed, EXP-008 → **binary product**); MiniCheck-DeBERTa as provisional binary verifier; domain labelling stopped at 158 examples.
-Gates: **G1 met** (EXP-001) · **G3 met, modest** (EXP-004) · **G2**: RAGTruth shows no subtype separation (EXP-002);
-domain set v0 cannot decide G2(a) because labels are predictable from the generator (EXP-005/006) · **G4 measured** (EXP-007: HHEM 3.3 s p50 on CPU, MiniCheck ~13 s) → **verifier decided (EXP-009): HHEM-2.1-Open by default; HHEM→MiniCheck-DeBERTa cascade as optional accurate mode** (ADR-014 outcome).
-Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
+**Complete (v0.1, 2026-12-05).** Live demo, public repo, README with results and limits, interview notes.
+Decisions: ADR-011 (no custom training), ADR-014 (HHEM default, cascade optional). Results: EXP-001 to EXP-010.
+Open items are listed under "What would you do with more time?" in docs/interview_notes.md; none is planned.
 
 ## Completed
 - Competitive landscape verified with dated sources → [docs/competitive_landscape.md](docs/competitive_landscape.md).
@@ -58,7 +56,7 @@ Roadmap: [ROADMAP.md](ROADMAP.md) (compressed to ~5 more weeks).
 | 14 | ~~API smoke test with real HHEM~~ (done 2026-12-04, Kaggle CPU: 3/3 correct verdicts — supported / wrong number not_supported / unstated payout not_supported; 0.1–0.3 s on one-sentence documents) | Owner |
 | 15 | ~~README rewrite~~ and ~~interview notes~~ (`docs/interview_notes.md`) done | Claude |
 | 16 | ~~Demo~~ live: https://huggingface.co/spaces/SirousNamjoo/microjudge (ZeroGPU; 2026-12-05 check: 4 examples → supported 0.87, abstain 0.43 on the partly-true carry-over claim, not_supported 0.03, supported 0.89). Licence: MIT | Claude/Owner |
-| 17 | LinkedIn post draft; final secrets/data check; owner makes the repo public | Claude/Owner |
+| 17 | ~~Secrets/data check~~ (history: no labels, document text or tokens; token search count 0) · ~~repo public~~ (2026-12-05) · LinkedIn drafts given to owner | Claude/Owner |
 | 7b | ~~RAGTruth 30-item audit~~ — dropped: no decision depends on the ternary mapping any more (product is binary) | — |
 
 ## Pending owner decisions

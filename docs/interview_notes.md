@@ -6,8 +6,8 @@ explain a line in your own words, re-read the linked experiment before using it.
 ## 30-second version
 "I built a service that checks whether an AI answer is supported by its source document, for example a
 chatbot answering from HR policies. It runs on CPU and abstains when it's unsure, so a human can check
-those cases. Abstaining on about 20% of requests cut errors on the rest from 21% to 17% on a standard
-benchmark, and from 25% to 13% on RAGTruth. I'd planned to train my own model, but a two-week feasibility
+those cases. On a standard benchmark, abstaining on about 19% of requests cut errors on the rest from 21%
+to 17%. On RAGTruth the same settings abstained on 40%, which is why the service monitors that rate. I'd planned to train my own model, but a two-week feasibility
 study with pass/fail criteria written in advance showed the existing open models were good enough, so I
 built the system around them."
 
