@@ -81,7 +81,8 @@ def score(response: Path, source_info: Path, labels_csv: Path, split: str = "tes
 def _print_score(res: dict) -> None:
     labs = [lab.value for lab in TERNARY_LABELS]
     print(f"n={res['n']}  ternary agreement {res['agreement']:.0%}  binary (supported vs not) agreement {res['binary_agreement']:.0%}")
-    print(f"{'mapping \\ yours':18s}" + "".join(f"{lab:>14s}" for lab in labs))
+    header = "mapping \\ yours"
+    print(f"{header:18s}" + "".join(f"{lab:>14s}" for lab in labs))
     for a in labs:
         print(f"{a:18s}" + "".join(f"{res['confusion'].get((a, b), 0):14d}" for b in labs))
 
