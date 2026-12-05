@@ -14,5 +14,6 @@ short_description: Is an AI answer backed by its source document?
 
 Checks whether a claim is supported by a source document, abstaining when unsure.
 Fast mode: HHEM-2.1-Open with temperature scaling and a dev-fitted abstention policy.
+Hardware: ZeroGPU (free tier). The project itself targets CPU (3.3 s per ~800-word request on 2 CPU threads).
 
 Code, experiments and limitations: https://github.com/CyrusNamjoo/microjudge

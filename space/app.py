@@ -1,4 +1,4 @@
-"""MicroJudge demo (Hugging Face Space, CPU).
+"""MicroJudge demo (Hugging Face Space; runs on ZeroGPU or plain CPU hardware).
 
 Checks whether a claim is supported by a source document using the shipped fast-mode policy
 (HHEM-2.1-Open + calibrated thresholds + abstention). Requires the Space secret HF_TOKEN
@@ -15,6 +15,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # vendored microjudge package
 
 import gradio as gr  # noqa: E402
+
+try:  # ZeroGPU: a GPU is attached only while a @spaces.GPU function runs
+    import spaces  # noqa: E402
+
+    gpu = spaces.GPU(duration=30)
+except ImportError:  # plain CPU hardware or local run
+    def gpu(fn):
+        return fn
 
 from microjudge.service import MicroJudge  # noqa: E402
 
@@ -42,6 +50,7 @@ EXPLAIN = {
 
 
 def build(judge: MicroJudge) -> gr.Blocks:
+    @gpu
     def run(document: str, claim: str):
         if not document.strip() or not claim.strip():
             raise gr.Error("Please enter both a document and a claim.")
@@ -50,14 +59,15 @@ def build(judge: MicroJudge) -> gr.Blocks:
         r = judge.check(document, claim)
         label = {"supported": "✅ Supported", "not_supported": "❌ Not supported", "abstain": "🤔 Abstain (escalate)"}[r["verdict"]]
         detail = (f"{EXPLAIN[r['verdict']]}\n\nCalibrated P(supported): {r['p_supported']:.2f} · "
-                  f"latency {r['latency_ms']:.0f} ms on a shared CPU")
+                  f"model time {r['latency_ms']:.0f} ms")
         return label, detail
 
     with gr.Blocks(title="MicroJudge") as demo:
         gr.Markdown(
             "# MicroJudge\nIs an AI answer backed by its source document? Paste a document and a claim. "
             "MicroJudge answers **supported**, **not supported**, or **abstains** when unsure.\n\n"
-            f"Fast mode (HHEM-2.1-Open, calibrated, CPU). Method, results and limits: [GitHub]({REPO_URL})."
+            f"Fast mode (HHEM-2.1-Open, calibrated). Built to run on CPU; this demo uses a shared free GPU. "
+            f"The first request after the Space wakes up can take about a minute. Method, results and limits: [GitHub]({REPO_URL})."
         )
         with gr.Row():
             with gr.Column(scale=3):
@@ -77,6 +87,7 @@ def build(judge: MicroJudge) -> gr.Blocks:
 
 
 if __name__ == "__main__":
+    # load the model at module level (ZeroGPU requirement: move to cuda outside @spaces.GPU functions)
     judge = MicroJudge.from_policy(POLICY, mode="fast")
     judge.warm_up()
     build(judge).launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
